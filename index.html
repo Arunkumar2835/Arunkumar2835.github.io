@@ -1,370 +1,264 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arunkumar Rajendran, Java backend developer</title>
-<meta name="description" content="Java backend developer in Chennai. Spring Boot, RabbitMQ, Kafka and PostgreSQL systems for AI security, HR, fintech and warranty products.">
+<title>Arunkumar Rajendran, Java backend developer in Chennai</title>
+<meta name="description" content="Java backend developer in Chennai with 3+ years of experience. Spring Boot, RabbitMQ, Kafka and PostgreSQL systems for AI security, HR, fintech and warranty products.">
 <link rel="canonical" href="https://arunkumar2835.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arunkumar2835.github.io/">
 <meta property="og:title" content="Arunkumar Rajendran, Java backend developer">
-<meta property="og:description" content="Send an event through a small message queue and see how the systems I build work.">
-<meta property="og:image" content="https://arunkumar2835.github.io/og.png">
+<meta property="og:description" content="Projects, experience and a small robot that shows how message queues work.">
+<meta property="og:image" content="https://arunkumar2835.github.io/images/og.png">
+<meta property="og:image:alt" content="Arunkumar Rajendran, Java backend developer, beside a robot arm">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0D1530">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230D1530'/%3E%3Cpath d='M5 11h6v10H5zM13 11h6v10h-6zM21 11h6v10h-6z' fill='%2386DB5A'/%3E%3C/svg%3E">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face { font-family: "Anek Latin"; src: url("fonts/anek-latin.woff2") format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
-:root {
-  color-scheme: dark;
-  --bg: #0D1530;
-  --panel: #131D40;
-  --line: #2C3A70;
-  --text: #EDF1FF;
-  --soft: #A9B5DD;
-  --green: #86DB5A;
-  --amber: #FFBD5C;
-  --sky: #74C0FF;
-  --red: #FF8B7B;
-  --code: "JetBrains Mono", ui-monospace, Consolas, monospace;
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  // Runs before first paint so the theme never flashes.
+  (() => {
+    const root = document.documentElement;
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch {}
+    root.classList.add('js');
+    if (saved === 'dark') root.dataset.theme = 'dark';
+  })();
+</script>
+<script src="js/main.js" defer></script>
+<script src="js/robot.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Arunkumar Rajendran",
+  "jobTitle": "Java Backend Developer",
+  "url": "https://arunkumar2835.github.io/",
+  "image": "https://arunkumar2835.github.io/images/arunkumar.jpg",
+  "worksFor": { "@type": "Organization", "name": "Furtim Technologies" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bharath Institute of Higher Education and Research" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" },
+  "sameAs": ["https://github.com/Arunkumar2835", "https://linkedin.com/in/arunkumar-rajendran-86ab4b271"]
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { background: var(--bg); color: var(--text); font: 400 1.125rem/1.55 "Anek Latin", "Segoe UI", sans-serif; }
-a { color: inherit; text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
-ul { list-style: none; padding: 0; }
-.wrap { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
-
-.nav { display: flex; justify-content: flex-end; gap: .25rem 1.75rem; padding-block: 1.25rem; }
-.nav a { text-decoration: none; color: var(--soft); padding-block: .35rem; }
-.nav a:hover { color: var(--green); }
-h1 { font: 800 clamp(1.8rem, 6.6vw, 4.9rem)/1.05 var(--code); letter-spacing: -.05em; margin-top: clamp(1rem, 4vw, 2.75rem); }
-h1 span { color: var(--green); }
-.intro { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.45; color: var(--soft); max-width: 34em; margin-top: 1.1rem; }
-.links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; }
-button, .links a {
-  font: 600 1.0625rem/1.2 "Anek Latin", "Segoe UI", sans-serif; text-decoration: none; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .7rem 1.1rem .6rem;
-  background: transparent; color: var(--text); border: 1px solid #5568B4; border-radius: 6px;
-}
-button:hover, .links a:hover { border-color: var(--green); color: var(--green); }
-button.main, .links a.main { background: var(--green); border-color: var(--green); color: #0B1430; }
-button.main:hover, .links a.main:hover { background: #A5EC80; color: #0B1430; }
-button:active { transform: translateY(1px); }
-
-/* App window */
-.app { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-top: clamp(2rem, 4vw, 3rem); overflow: hidden; }
-.bar { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 1.25rem; border-bottom: 1px solid var(--line); font: 500 .9375rem/1.5 var(--code); color: var(--soft); }
-.bar b { color: var(--green); font-weight: 500; }
-.panes { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
-.log { padding: 1.25rem; font: 400 .9375rem/1.6 var(--code); min-height: 25rem; }
-.log p { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 0 .9em; padding-block: .2rem; animation: line .25s both; }
-.log time { color: #8593C6; }
-.log i { font-style: normal; color: var(--green); }
-.log .warn i { color: var(--red); }
-.log p:nth-child(2) { animation-delay: .25s } .log p:nth-child(3) { animation-delay: .5s } .log p:nth-child(4) { animation-delay: .75s } .log p:nth-child(5) { animation-delay: 1s }
-.log.live p { animation-delay: 0s; }
-@keyframes line { from { opacity: 0; } }
-.pipe { border-left: 1px solid var(--line); padding: 1.25rem; }
-.pipe > p { color: var(--soft); line-height: 1.4; margin-bottom: 1.1rem; }
-.flow { display: grid; gap: 1.1rem; }
-.stop { position: relative; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 1rem; }
-.stop:not(:last-child)::after { content: ""; position: absolute; top: 100%; left: 4.25rem; height: 1.1rem; border-left: 2px dashed #5568B4; }
-.box { grid-row: span 2; height: 3.5rem; border: 1px solid #5568B4; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 3px; padding: 0 6px; font: 700 1.25rem/1 var(--code); transition: border-color .2s, box-shadow .2s; }
-#queue { justify-content: flex-end; overflow: hidden; }
-.box.ok { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
-.box.bad { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
-.box.off { border-style: dashed; color: var(--soft); }
-.msg { width: 12px; height: 26px; background: var(--amber); border-radius: 2px; flex: none; }
-.fly { position: fixed; z-index: 5; pointer-events: none; left: 0; top: 0; }
-.fly.bad { background: var(--red); }
-.stop h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.25; align-self: end; }
-.stop p { color: var(--soft); font-size: 1rem; line-height: 1.3; }
-.controls { display: flex; flex-wrap: wrap; gap: .6rem; padding: 1.1rem 1.25rem; border-top: 1px solid var(--line); }
-
-/* Sections */
-section { padding-top: clamp(3.5rem, 7vw, 5.5rem); }
-section h2.big { font: 700 clamp(1.6rem, 3.2vw, 2.25rem)/1.15 var(--code); letter-spacing: -.03em; margin-bottom: 1.5rem; }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.project { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; }
-.project h3 { font: 700 1.375rem/1.25 var(--code); letter-spacing: -.02em; }
-.project h3 + p { color: var(--c, var(--sky)); margin-bottom: .75rem; }
-.project .what { color: #D3DBF6; }
-.lead { grid-column: 1 / -1; padding: clamp(1.5rem, 3vw, 2.25rem); }
-.lead h3 { font-size: clamp(1.6rem, 3.4vw, 2.25rem); }
-.lead .what { font-size: 1.25rem; line-height: 1.5; max-width: 44em; }
-.stack { display: flex; flex-wrap: wrap; gap: .4rem; }
-.project .stack { margin-top: auto; padding-top: 1.1rem; }
-.stack li { font: 500 .9375rem/1.4 var(--code); padding: .25rem .6rem; border-radius: 5px; background: #22305F; color: #D9E1FB; }
-.job h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.25; }
-.when { color: var(--soft); }
-.did { margin: 1.1rem 0 2rem; }
-.did li { padding: 0 0 .6rem 1.6rem; max-width: 46em; position: relative; }
-.did li::before { content: "+"; position: absolute; left: .1rem; color: var(--green); font: 700 1rem/1.75 var(--code); }
-dl div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .4rem 1.5rem; padding-block: .7rem; }
-dt { color: var(--soft); }
-dd { margin: 0; }
-.contact { margin-top: clamp(3.5rem, 7vw, 5.5rem); border-top: 1px solid var(--line); padding-bottom: 4rem; }
-.contact section { padding-top: 3rem; }
-.contact h2.big { margin-bottom: .5rem; }
-.contact p { font-size: 1.25rem; color: var(--soft); }
-.contact .phone { margin-top: 1.25rem; font-size: 1.125rem; }
-
-@media (min-width: 801px) and (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 800px) {
-  .nav { justify-content: space-between; gap: 1rem; }
-  .panes, .grid { grid-template-columns: minmax(0, 1fr); }
-  .pipe { border-left: 0; }
-  .log { order: 1; }
-  .log { min-height: 21rem; font-size: .875rem; padding: 1rem; }
-  .log time { display: none; }
-  .log p { grid-template-columns: auto minmax(0, 1fr); }
-  .app { display: flex; flex-direction: column; }
-  .panes { display: contents; }
-  .controls { border-top: 0; border-bottom: 1px solid var(--line); }
-  .controls button { flex: 1 1 100%; }
-  dl div { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .log p { animation: none; } .box { transition: none; } }
-</style>
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
+<header class="site-nav">
   <div class="wrap">
-    <nav class="nav" aria-label="Sections">
+    <a class="brand" href="#top">Arunkumar R</a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <h1>Arunkumar Rajendran<span aria-hidden="true">;</span></h1>
-    <p class="intro">I’m a Java backend developer in Chennai. For more than three years I’ve built the APIs, queues and databases behind security, HR and payment products.</p>
-    <div class="links">
-      <a class="main" href="mailto:rajendranarunkumar477@gmail.com">Email me</a>
-      <a href="https://github.com/Arunkumar2835" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-
-    <div class="app">
-      <div class="bar"><span>PortfolioApplication.java</span><b>Running</b></div>
-      <div class="panes">
-        <div class="log" id="log" role="log" aria-label="Application log">
-          <p><time>00:00:00</time><i>INFO</i><span>Starting Arunkumar, Java backend developer</span></p>
-          <p><time>00:00:00</time><i>INFO</i><span>Loaded Spring Boot, RabbitMQ, Kafka, PostgreSQL</span></p>
-          <p><time>00:00:00</time><i>INFO</i><span>Location is Chennai, India</span></p>
-          <p><time>00:00:00</time><i>INFO</i><span>Started with 3+ years of experience</span></p>
-          <p><time>00:00:00</time><i>INFO</i><span>Ready. Press “Send event” to try this demo.</span></p>
-        </div>
-        <div class="pipe">
-          <p>Stop the consumer, send a few events, then start it again. Nothing is lost.</p>
-          <div class="flow">
-            <div class="stop"><div class="box" id="api">API</div><h3>Spring Boot</h3><p>Checks the token</p></div>
-            <div class="stop"><div class="box" id="queue"></div><h3>RabbitMQ</h3><p id="qtext">Empty</p></div>
-            <div class="stop"><div class="box" id="worker">On</div><h3>Consumer</h3><p>One at a time</p></div>
-            <div class="stop"><div class="box" id="db">0</div><h3>PostgreSQL</h3><p>Events saved</p></div>
-          </div>
-        </div>
-      </div>
-      <div class="controls">
-        <button class="main" id="send">Send event</button>
-        <button id="bad">Send without a token</button>
-        <button id="toggle">Stop consumer</button>
-      </div>
-    </div>
+    <button class="btn icon needs-js" id="theme-btn" type="button" aria-label="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+    </button>
+    <button class="btn icon menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
-<main>
-<section class="projects" id="projects">
-  <div class="wrap">
-    <h2 class="big">Projects</h2>
-    <div class="grid">
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <img class="photo" src="images/arunkumar.jpg" width="398" height="398" alt="Arunkumar Rajendran, smiling, in a dark suit and tie">
+        <h1>Arunkumar Rajendran</h1>
+        <p class="role">Java Backend Developer in Chennai</p>
+        <p class="intro">For more than three years I’ve built the APIs, queues and databases behind security, HR and payment products.</p>
+        <!-- Resume: add resume.pdf to this folder, then put this line inside .actions:
+             <a class="btn" href="resume.pdf" target="_blank" rel="noopener">View resume</a> -->
+        <div class="actions">
+          <a class="btn main" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></svg>Contact me</a>
+          <a class="btn" href="https://github.com/Arunkumar2835" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>LinkedIn</a>
+        </div>
+      </div>
 
-    <article class="project lead" style="--c:var(--green)">
-      <h3>Mirador AI</h3><p>Security monitoring with AI cameras</p>
-      <p class="what">The AI models detect; my backend makes sure each detection is stored and the right people hear about it. I built the RabbitMQ subscribers that take in events, the PostgreSQL schemas that hold them, and the flows for alerts, audit logs and live notifications.</p>
-      <ul class="stack"><li>Spring Boot</li><li>RabbitMQ</li><li>PostgreSQL</li></ul>
-    </article>
-
-    <article class="project" style="--c:var(--sky)">
-      <h3>Nucleus</h3><p>HR and operations platform for Microsoft, a client</p>
-      <p class="what">Backend APIs for attendance, timesheets, task assignment, asset management, performance reviews and training records.</p>
-      <ul class="stack"><li>Spring Boot</li><li>JPA</li><li>MySQL</li><li>PostgreSQL</li></ul>
-    </article>
-
-    <article class="project" style="--c:var(--amber)">
-      <h3>TOSS</h3><p>Card offers and EMI management</p>
-      <p class="what">Services for offers, EMI schemes, card types and NBFC integrations, with APIs to map merchants, onboard stores and link accounts. Every request is validated on the server.</p>
-      <ul class="stack"><li>Spring Boot</li><li>REST</li><li>MySQL</li></ul>
-    </article>
-
-    <article class="project" style="--c:var(--red)">
-      <h3>EntitleGuard</h3><p>Warranties and service contracts</p>
-      <p class="what">Secure APIs where each role sees only what it should. The system also emails customers and generates their contract documents as PDFs.</p>
-      <ul class="stack"><li>Spring Security</li><li>JWT</li><li>PostgreSQL</li><li>iText PDF</li></ul>
-    </article>
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <h2 class="big">Experience</h2>
-    <div class="job">
-      <h3>Java Backend Developer, Furtim Technologies</h3>
-      <p class="when">September 2023 to present, Chennai</p>
-      <ul class="did">
-        <li>Build and maintain REST APIs with request validation, consistent errors and secure responses.</li>
-        <li>Added JWT login and role-based access across several enterprise products.</li>
-        <li>Moved slow work onto RabbitMQ so services don’t wait on each other.</li>
-        <li>Tuned SQL queries and indexes to speed up APIs on high-volume transaction data.</li>
-        <li>Work with frontend, QA and DevOps on releases and on fixing live issues.</li>
-      </ul>
-      <div class="edu">
-        <h3>B.Sc. Computer Science</h3>
-        <p class="when">Bharath Institute of Higher Education and Research, 2022</p>
+      <div class="cell">
+        <svg id="scene" viewBox="0 0 640 400" role="img" aria-label="A robot arm lifts boxes off a conveyor belt and stacks them on a pallet">
+        <rect y="380" width="640" height="20" fill="var(--line)"/>
+        <g fill="var(--metal)"><rect x="60" y="316" width="10" height="64"/><rect x="190" y="316" width="10" height="64"/></g>
+        <rect x="-10" y="290" width="254" height="28" rx="14" fill="var(--dark)"/><g fill="var(--metal)"><circle cx="14" cy="304" r="7"/><circle cx="42" cy="304" r="7"/><circle cx="70" cy="304" r="7"/><circle cx="98" cy="304" r="7"/><circle cx="126" cy="304" r="7"/><circle cx="154" cy="304" r="7"/><circle cx="182" cy="304" r="7"/><circle cx="210" cy="304" r="7"/><circle cx="238" cy="304" r="7"/></g>
+        <g id="pallet"><g fill="var(--box2)"><rect x="470" y="373" width="130" height="4"/><rect x="474" y="377" width="14" height="4"/><rect x="528" y="377" width="14" height="4"/><rect x="582" y="377" width="14" height="4"/></g><g id="stacked"></g></g>
+        <path d="M318 380l14-58h56l14 58z" fill="var(--dark)"/><rect x="304" y="372" width="112" height="8" fill="var(--metal)"/>
+        <g id="boxes"></g>
+        <path d="M8 290V216h56v74h-9v-62H17v62z" fill="var(--dark)"/><circle id="scan" cx="36" cy="222" r="4.5"/>
+        <g id="fore"><path d="M0-15L128-9V9L0 15z" fill="var(--robot)"/><path d="M20 4L128 2V9L0 15z" fill="var(--robot2)"/></g>
+        <g id="hand"><rect x="-6" y="0" width="12" height="16" fill="var(--metal)"/><rect x="-25" y="14" width="50" height="8" rx="2" fill="var(--dark)"/><rect id="jawL" x="-25" y="20" width="6" height="24" fill="var(--dark)"/><rect id="jawR" x="19" y="20" width="6" height="24" fill="var(--dark)"/><circle r="12" fill="var(--dark)"/><circle r="5" fill="var(--metal)"/></g>
+        <g id="upper"><path d="M0-22L150-15V15L0 22z" fill="var(--robot)"/><path d="M0 6L150 4V15L0 22z" fill="var(--robot2)"/><circle cx="150" r="20" fill="var(--dark)"/><circle cx="150" r="8" fill="var(--metal)"/></g>
+        <circle cx="360" cy="292" r="31" fill="var(--dark)"/><circle cx="360" cy="292" r="13" fill="var(--metal)"/><circle id="lamp" class="ok" cx="360" cy="348" r="6"/>
+      </svg>
+        <div class="cell-body">
+          <div class="keys">
+            <div><b>RabbitMQ</b><span id="qtext">Empty</span></div>
+            <div><b>Consumer</b><span id="robottext">Working</span></div>
+            <div><b>PostgreSQL</b><span id="dbtext">0 saved</span></div>
+          </div>
+          <div class="actions needs-js">
+            <button class="btn main" id="send" type="button">Send event</button>
+            <button class="btn" id="bad" type="button">Send without a token</button>
+            <button class="btn" id="toggle" type="button">Pause robot</button>
+          </div>
+          <p id="log">This is how my backends work: events queue up and are saved one by one. Try it.</p>
+        </div>
       </div>
     </div>
   </div>
-</section>
 
-<section id="skills">
-  <div class="wrap">
-    <h2 class="big">Skills</h2>
-    <dl>
-      <div><dt>Languages</dt><dd><ul class="stack"><li>Java</li><li>Python</li><li>SQL</li></ul></dd></div>
-      <div><dt>Frameworks</dt><dd><ul class="stack"><li>Spring Boot</li><li>Spring Security</li><li>Spring MVC</li><li>Spring Data JPA</li><li>Hibernate</li></ul></dd></div>
-      <div><dt>Messaging</dt><dd><ul class="stack"><li>RabbitMQ</li><li>Kafka</li></ul></dd></div>
-      <div><dt>Databases</dt><dd><ul class="stack"><li>PostgreSQL</li><li>MySQL</li><li>Query tuning</li><li>Indexing</li></ul></dd></div>
-      <div><dt>Security</dt><dd><ul class="stack"><li>JWT</li><li>Role-based access control</li></ul></dd></div>
-      <div><dt>Tools</dt><dd><ul class="stack"><li>Git</li><li>Maven</li><li>Postman</li></ul></dd></div>
-    </dl>
-  </div>
-</section>
+  <section id="about">
+    <div class="wrap split">
+      <h2>About me</h2>
+      <div class="prose">
+        <p class="big">I like backend code that stays simple under load and is easy for the next developer to change.</p>
+        <p>At Furtim Technologies I’ve worked on four different kinds of product: AI security monitoring, an HR platform for a Microsoft client project, card offers and EMI, and warranty contracts. Each one taught me something new about building systems that hold up in real use.</p>
+        <p>I care about the basics: validating every request, keeping layers separate, and writing queries that stay fast as data grows. I’ve also helped steady live systems, tune performance and ship releases with other teams.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card rise lead">
+          <div class="art"><svg viewBox="0 0 520 300" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><g class="sweep"><path d="M150 72L540 30V262H470z" fill="var(--robot)" opacity=".16"/><g transform="rotate(14 96 62)"><rect x="60" y="40" width="96" height="46" rx="6" fill="var(--robot)"/><path d="M60 70h96v10a6 6 0 0 1-6 6H66a6 6 0 0 1-6-6z" fill="var(--robot2)"/><rect x="150" y="46" width="16" height="34" rx="3" fill="var(--dark)"/><circle cx="76" cy="54" r="5" fill="var(--good)"/></g></g>
+<path d="M0 34h16v74H0zM16 62h58v14H16z" fill="var(--dark)"/><circle cx="96" cy="66" r="13" fill="var(--dark)"/><circle cx="96" cy="66" r="5" fill="var(--metal)"/>
+<rect y="262" width="520" height="38" fill="var(--line)"/><rect x="336" y="182" width="80" height="80" rx="3" class="bx"/><rect x="368" y="182" width="16" height="80" class="tape"/><rect x="232" y="212" width="50" height="50" rx="3" class="bx"/><rect x="252" y="212" width="10" height="50" class="tape"/>
+<path d="M322 190v-22h22M408 168h22v22M430 254v22h-22M344 276h-22v-22" fill="none" stroke="var(--accent)" stroke-width="5"/></svg></div>
+          <div class="card-body">
+          <h3>Mirador AI</h3>
+          <p class="kind">AI-powered security and monitoring platform</p>
+          <p class="about">The AI models detect. My backend stores each detection and makes sure the right people hear about it, in real time.</p>
+          <ul class="points">
+            <li>RabbitMQ subscribers that take in events from the AI pipelines</li>
+            <li>PostgreSQL schemas designed for high volumes of detection events</li>
+            <li>Event-driven flows for alerts, audit logs and live notifications</li>
+          </ul>
+          <ul class="tags"><li>Spring Boot</li><li>RabbitMQ</li><li>PostgreSQL</li><li>Event-driven</li></ul>
+          </div>
+        </article>
+        <article class="card rise">
+          <div class="art"><svg viewBox="0 0 320 170" aria-hidden="true"><rect x="82" y="34" width="132" height="108" rx="6" fill="var(--paper)"/><path d="M82 60V40a6 6 0 0 1 6-6h120a6 6 0 0 1 6 6v20z" fill="var(--robot)"/><path d="M104 24h8v20h-8zM184 24h8v20h-8z" fill="var(--dark)"/><g fill="var(--metal)"><path d="M96 72h18v14H96zM122 72h18v14h-18zM148 72h18v14h-18zM96 94h18v14H96zM148 94h18v14h-18zM96 116h18v14H96zM122 116h18v14h-18z"/></g><path d="M122 94h18v14h-18zM174 72h18v14h-18z" fill="var(--good)"/><g class="nudge"><circle cx="216" cy="112" r="34" fill="var(--dark)"/><circle cx="216" cy="112" r="26" fill="var(--paper)"/><path d="M216 94v18l13 8" fill="none" stroke="#2A3742" stroke-width="5"/></g></svg></div>
+          <div class="card-body">
+          <h3>Nucleus</h3>
+          <p class="kind">HR and operations platform for a Microsoft client project</p>
+          <p class="about">Backend APIs for the daily work of an HR team.</p>
+          <ul class="points">
+            <li>Attendance and timesheets</li>
+            <li>Task assignment and asset management</li>
+            <li>Performance reviews and training records</li>
+          </ul>
+          <ul class="tags"><li>Spring Boot</li><li>REST APIs</li><li>JPA</li><li>MySQL</li><li>PostgreSQL</li></ul>
+          </div>
+        </article>
+        <article class="card rise">
+          <div class="art"><svg viewBox="0 0 320 170" aria-hidden="true"><rect x="104" y="28" width="140" height="86" rx="8" fill="var(--metal)"/><g class="nudge"><rect x="74" y="48" width="140" height="88" rx="8" fill="var(--robot)"/><path d="M74 66h140v16H74z" fill="var(--dark)"/><rect x="88" y="96" width="24" height="18" rx="3" class="bx"/><path d="M88 122h58v5H88zM176 122h24v5h-24z" fill="var(--paper)"/></g><g fill="var(--metal)"><rect x="228" y="122" width="10" height="20"/><rect x="243" y="106" width="10" height="36"/></g><rect x="258" y="86" width="10" height="56" fill="var(--good)"/></svg></div>
+          <div class="card-body">
+          <h3>TOSS</h3>
+          <p class="kind">Card offers and EMI management</p>
+          <p class="about">Microservices that run offers and instalment plans for merchants.</p>
+          <ul class="points">
+            <li>Offers, EMI schemes, card types and NBFC integrations</li>
+            <li>Merchant mapping, store onboarding and account linking</li>
+            <li>Strict validation on the server</li>
+          </ul>
+          <ul class="tags"><li>Spring Boot</li><li>Microservices</li><li>DTO design</li><li>MySQL</li></ul>
+          </div>
+        </article>
+        <article class="card rise">
+          <div class="art"><svg viewBox="0 0 320 170" aria-hidden="true"><path d="M92 22h84l28 28v98H92z" fill="var(--paper)"/><path d="M176 22l28 28h-28z" fill="var(--metal)"/><path d="M108 62h64v7h-64zM108 80h78v7h-78zM108 98h52v7h-52zM108 116h40v7h-40z" fill="var(--metal)"/><g class="nudge"><path d="M204 70l38 14v24c0 22-16 36-38 44-22-8-38-22-38-44V84z" fill="var(--robot)"/><path d="M204 70l38 14v24c0 22-16 36-38 44z" fill="var(--robot2)"/><path d="M188 111l12 12 21-24" fill="none" stroke="#fff" stroke-width="7"/></g></svg></div>
+          <div class="card-body">
+          <h3>EntitleGuard</h3>
+          <p class="kind">Warranty and service contract management</p>
+          <p class="about">Secure APIs where each role sees only what it should.</p>
+          <ul class="points">
+            <li>JWT login and role-based access</li>
+            <li>Email notifications to customers</li>
+            <li>Contract documents generated as PDFs</li>
+          </ul>
+          <ul class="tags"><li>Spring Security</li><li>JWT</li><li>PostgreSQL</li><li>iText PDF</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap split">
+      <h2>Experience and education</h2>
+      <div>
+        <article class="job">
+          <h3>Java Backend Developer, Furtim Technologies</h3>
+          <p class="when">September 2023 to present, Chennai</p>
+          <ul class="points">
+            <li>Build and maintain REST APIs with request validation, consistent errors and secure responses.</li>
+            <li>Added JWT login and role-based access across several enterprise products.</li>
+            <li>Moved work onto RabbitMQ so services don’t wait on each other.</li>
+            <li>Tuned SQL queries and indexes to speed up APIs on high-volume transaction data.</li>
+            <li>Designed services so they can be changed and deployed on their own.</li>
+            <li>Work with frontend, QA and DevOps teams on releases and on steadying live systems.</li>
+          </ul>
+          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Python</li><li>RabbitMQ</li><li>Kafka</li><li>PostgreSQL</li></ul>
+        </article>
+        <article class="job">
+          <h3>B.Sc. Computer Science</h3>
+          <p class="when">Bharath Institute of Higher Education and Research, 2022</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd><ul class="tags"><li>Java 8+</li><li>Python</li><li>SQL</li></ul></dd></div>
+        <div><dt>Core Java</dt><dd><ul class="tags"><li>OOP</li><li>Collections</li><li>Streams</li><li>Lambdas</li></ul></dd></div>
+        <div><dt>Backend</dt><dd><ul class="tags"><li>Spring Boot</li><li>Spring Security</li><li>Spring MVC</li><li>Spring Data JPA</li><li>Hibernate</li><li>JDBC</li></ul></dd></div>
+        <div><dt>APIs and design</dt><dd><ul class="tags"><li>REST APIs</li><li>Event-driven architecture</li><li>Layered architecture</li><li>DTO design</li></ul></dd></div>
+        <div><dt>Messaging</dt><dd><ul class="tags"><li>RabbitMQ</li><li>Kafka</li></ul></dd></div>
+        <div><dt>Databases</dt><dd><ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>Query tuning</li><li>Indexing</li></ul></dd></div>
+        <div><dt>Security</dt><dd><ul class="tags"><li>JWT</li><li>Role-based access control</li></ul></dd></div>
+        <div><dt>Tools and libraries</dt><dd><ul class="tags"><li>Git</li><li>GitHub</li><li>Maven</li><li>Postman</li><li>iText PDF</li><li>Java Mail Sender</li></ul></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Building something that needs a dependable backend? Tell me about it.</p>
+      <a class="mail" href="mailto:rajendranarunkumar477@gmail.com">rajendranarunkumar477@gmail.com</a>
+      <div class="actions">
+        <button class="btn main needs-js" id="copy" type="button" data-email="rajendranarunkumar477@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span aria-live="polite">Copy email</span></button>
+        <a class="btn" href="tel:+918778743516"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>+91 87787 43516</a>
+        <a class="btn" href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/Arunkumar2835" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>GitHub</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="contact" id="contact">
-  <section class="wrap">
-    <h2 class="big">Contact</h2>
-    <p>Building something that needs a dependable backend? Tell me about it.</p>
-    <div class="links">
-      <a class="main" href="mailto:rajendranarunkumar477@gmail.com">Email me</a>
-      <a href="https://github.com/Arunkumar2835" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-    <p class="phone"><a href="tel:+918778743516">+91 87787 43516</a></p>
-  </section>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Arunkumar Rajendran</p>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+  </div>
 </footer>
-
-<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const api = $('api'), queue = $('queue'), worker = $('worker'), db = $('db');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const MAX = 12;
-  let running = true, busy = false, saved = 0, inFlight = 0;
-  const waiting = () => queue.children.length;
-  const clock = () => new Date().toLocaleTimeString('en-GB');
-  document.querySelectorAll('#log time').forEach(t => { t.textContent = clock(); });
-  function say(text, level = 'INFO') {
-    const log = $('log'), line = document.createElement('p');
-    log.classList.add('live');
-    if (level === 'WARN') line.className = 'warn';
-    for (const [tag, value] of [['time', clock()], ['i', level], ['span', text]]) {
-      const part = document.createElement(tag);
-      part.textContent = value;
-      line.append(part);
-    }
-    log.append(line);
-    while (log.children.length > 8) log.firstElementChild.remove();
-  }
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-
-  function flash(el, kind) {
-    el.classList.add(kind);
-    setTimeout(() => el.classList.remove(kind), 600);
-  }
-  function showQueue() {
-    const n = waiting();
-    $('qtext').textContent = n === 0 ? 'Empty' : n + (n === 1 ? ' event waiting' : ' events waiting');
-  }
-  // Move one message between two boxes; works for the row and the mobile column.
-  async function fly(from, to, bad) {
-    if (still) return;
-    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
-    const m = document.createElement('span');
-    m.className = 'msg fly' + (bad ? ' bad' : '');
-    document.body.append(m);
-    const w = m.offsetWidth / 2, h = m.offsetHeight / 2;
-    const at = r => `translate(${r.left + r.width / 2 - w}px, ${r.top + r.height / 2 - h}px)`;
-    const end = bad ? at(a) + ' translateY(70px) rotate(25deg)' : at(b);
-    await m.animate(
-      [{ transform: at(a), opacity: 1 }, { transform: end, opacity: bad ? 0 : 1 }],
-      { duration: 450, easing: 'cubic-bezier(.5,0,.2,1)' }
-    ).finished.catch(() => {});
-    m.remove();
-  }
-
-  async function send() {
-    if (waiting() + inFlight >= MAX) {
-      say('The queue in this demo holds ' + MAX + ' events. Start the consumer to clear it.', 'WARN');
-      return;
-    }
-    inFlight++;
-    flash(api, 'ok');
-    say(running ? 'Token is valid. Event added to the queue.'
-                : 'Event accepted. It waits in the queue.');
-    await fly(api, queue);
-    inFlight--;
-    const m = document.createElement('span');
-    m.className = 'msg';
-    queue.prepend(m);
-    showQueue();
-    drain();
-  }
-
-  async function drain() {
-    if (busy) return;
-    busy = true;
-    while (running && waiting()) {
-      await wait(350);
-      if (!running) break;
-      queue.lastElementChild.remove();
-      showQueue();
-      await fly(queue, worker);
-      flash(worker, 'ok');
-      await wait(250);
-      await fly(worker, db);
-      db.textContent = ++saved;
-      flash(db, 'ok');
-      say(waiting() ? 'Event saved. Taking the next one.'
-                    : 'Event saved and alert sent. Queue is empty.');
-    }
-    busy = false;
-  }
-
-  $('send').onclick = send;
-  $('bad').onclick = () => {
-    flash(api, 'bad');
-    say('401 Unauthorized. The event never reaches the queue.', 'WARN');
-    fly(api, queue, true);
-  };
-  $('toggle').onclick = () => {
-    running = !running;
-    worker.textContent = running ? 'On' : 'Off';
-    worker.classList.toggle('off', !running);
-    $('toggle').textContent = running ? 'Stop consumer' : 'Start consumer';
-    say(running ? (waiting() ? 'Consumer started. Working through the queue.' : 'Consumer started.')
-                : 'Consumer stopped. Events will wait in the queue.');
-    drain();
-  };
-})();
-</script>
 </body>
 </html>
