@@ -12,151 +12,125 @@
 <meta property="og:description" content="Send an event through a small message queue and see how the systems I build work.">
 <meta property="og:image" content="https://arunkumar2835.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFC21A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFC21A'/%3E%3Cpath d='M5 11h6v10H5zM13 11h6v10h-6zM21 11h6v10h-6z' fill='%23161F4D'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0D1530">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230D1530'/%3E%3Cpath d='M5 11h6v10H5zM13 11h6v10h-6zM21 11h6v10h-6z' fill='%2386DB5A'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face {
-  font-family: "Anek Latin";
-  src: url("fonts/anek-latin.woff2") format("woff2");
-  font-weight: 100 800;
-  font-stretch: 75% 125%;
-  font-display: swap;
-}
+@font-face { font-family: "Anek Latin"; src: url("fonts/anek-latin.woff2") format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
 :root {
-  color-scheme: light;
-  --yellow: #FFC21A;
-  --ink: #161F4D;
-  --soft: #4A5280;
-  --white: #FFFFFF;
-  --mist: #E9ECF6;
-  --green: #0B7350;
-  --red: #B92B1B;
-  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  color-scheme: dark;
+  --bg: #0D1530;
+  --panel: #131D40;
+  --line: #2C3A70;
+  --text: #EDF1FF;
+  --soft: #A9B5DD;
+  --green: #86DB5A;
+  --amber: #FFBD5C;
+  --sky: #74C0FF;
+  --red: #FF8B7B;
+  --code: "JetBrains Mono", ui-monospace, Consolas, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  background: var(--white);
-  color: var(--ink);
-  font: 400 1.125rem/1.55 "Anek Latin", "Segoe UI", sans-serif;
-}
-a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 3px; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+body { background: var(--bg); color: var(--text); font: 400 1.125rem/1.55 "Anek Latin", "Segoe UI", sans-serif; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 ul { list-style: none; padding: 0; }
-.wrap { max-width: 82rem; margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
 
-/* Hero */
-.hero { background: var(--yellow); padding-bottom: clamp(2rem, 5vw, 4rem); }
-.nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .25rem 1.75rem; padding-block: 1.25rem; }
-.nav a { text-decoration: none; padding-block: .35rem; font-weight: 500; }
-.nav a:hover { text-decoration: underline; }
-h1 {
-  font-size: clamp(3.1rem, 11.6vw, 10.5rem);
-  font-weight: 800;
-  font-stretch: 75%;
-  line-height: .86;
-  letter-spacing: -.025em;
-  margin-top: clamp(1rem, 4vw, 3rem);
+.nav { display: flex; justify-content: flex-end; gap: .25rem 1.75rem; padding-block: 1.25rem; }
+.nav a { text-decoration: none; color: var(--soft); padding-block: .35rem; }
+.nav a:hover { color: var(--green); }
+h1 { font: 800 clamp(1.8rem, 6.6vw, 4.9rem)/1.05 var(--code); letter-spacing: -.05em; margin-top: clamp(1rem, 4vw, 2.75rem); }
+h1 span { color: var(--green); }
+.intro { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.45; color: var(--soft); max-width: 34em; margin-top: 1.1rem; }
+.links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; }
+button, .links a {
+  font: 600 1.0625rem/1.2 "Anek Latin", "Segoe UI", sans-serif; text-decoration: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .7rem 1.1rem .6rem;
+  background: transparent; color: var(--text); border: 1px solid #5568B4; border-radius: 6px;
 }
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 1.5rem 4rem;
-  align-items: end;
-  margin-block: clamp(1.25rem, 3vw, 2.25rem) clamp(2rem, 4vw, 3.25rem);
-}
-.intro p { font-size: clamp(1.25rem, 2.1vw, 1.65rem); line-height: 1.35; max-width: 36em; text-wrap: pretty; }
-.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: flex-end; font-weight: 600; }
-.links a { padding-block: .35rem; }
-
-/* Queue demo */
-.demo { background: var(--ink); color: var(--white); padding: clamp(1.25rem, 3vw, 2.25rem); position: relative; }
-.demo :focus-visible { outline-color: var(--yellow); }
-.demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem 3rem; align-items: center; }
-.demo h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
-.demo-head p { color: #C9CFEA; max-width: 33em; margin-top: .3rem; line-height: 1.45; }
-.controls { display: flex; flex-wrap: wrap; gap: .6rem; }
-button {
-  font: inherit; font-weight: 600; line-height: 1.2; cursor: pointer;
-  padding: .75rem 1.1rem .65rem; min-height: 44px;
-  background: transparent; color: var(--white); border: 2px solid #7480BE; border-radius: 4px;
-}
-button:hover { border-color: var(--white); }
-button.main { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
-button.main:hover { background: var(--white); border-color: var(--white); }
+button:hover, .links a:hover { border-color: var(--green); color: var(--green); }
+button.main, .links a.main { background: var(--green); border-color: var(--green); color: #0B1430; }
+button.main:hover, .links a.main:hover { background: #A5EC80; color: #0B1430; }
 button:active { transform: translateY(1px); }
-.flow { display: grid; grid-template-columns: 1fr 2.3fr 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.75rem; }
-.stop { position: relative; }
-.stop:not(:last-child)::after {
-  content: ""; position: absolute; top: 2.25rem; left: 100%;
-  width: clamp(1.5rem, 4vw, 3.5rem); border-top: 2px dashed #7480BE;
-}
-.box {
-  height: 4.5rem; border: 2px solid #7480BE; border-radius: 4px;
-  display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px;
-  font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums;
-}
+
+/* App window */
+.app { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-top: clamp(2rem, 4vw, 3rem); overflow: hidden; }
+.bar { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 1.25rem; border-bottom: 1px solid var(--line); font: 500 .9375rem/1.5 var(--code); color: var(--soft); }
+.bar b { color: var(--green); font-weight: 500; }
+.panes { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.log { padding: 1.25rem; font: 400 .9375rem/1.6 var(--code); min-height: 25rem; }
+.log p { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 0 .9em; padding-block: .2rem; animation: line .25s both; }
+.log time { color: #8593C6; }
+.log i { font-style: normal; color: var(--green); }
+.log .warn i { color: var(--red); }
+.log p:nth-child(2) { animation-delay: .25s } .log p:nth-child(3) { animation-delay: .5s } .log p:nth-child(4) { animation-delay: .75s } .log p:nth-child(5) { animation-delay: 1s }
+.log.live p { animation-delay: 0s; }
+@keyframes line { from { opacity: 0; } }
+.pipe { border-left: 1px solid var(--line); padding: 1.25rem; }
+.pipe > p { color: var(--soft); line-height: 1.4; margin-bottom: 1.1rem; }
+.flow { display: grid; gap: 1.1rem; }
+.stop { position: relative; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 1rem; }
+.stop:not(:last-child)::after { content: ""; position: absolute; top: 100%; left: 4.25rem; height: 1.1rem; border-left: 2px dashed #5568B4; }
+.box { grid-row: span 2; height: 3.5rem; border: 1px solid #5568B4; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 3px; padding: 0 6px; font: 700 1.25rem/1 var(--code); transition: border-color .2s, box-shadow .2s; }
 #queue { justify-content: flex-end; overflow: hidden; }
-.box.ok { border-color: #5BD6A8; }
-.box.bad { border-color: #FF8A78; }
-.box.off { border-style: dashed; color: #C9CFEA; }
-.msg { width: 24px; height: 38px; background: var(--yellow); border-radius: 2px; flex: none; }
+.box.ok { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.box.bad { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+.box.off { border-style: dashed; color: var(--soft); }
+.msg { width: 12px; height: 26px; background: var(--amber); border-radius: 2px; flex: none; }
 .fly { position: fixed; z-index: 5; pointer-events: none; left: 0; top: 0; }
-.fly.bad { background: #FF8A78; }
-.stop h3 { font-size: 1.0625rem; font-weight: 600; margin-top: .6rem; line-height: 1.25; }
-.stop p { color: #C9CFEA; font-size: 1rem; line-height: 1.35; }
-.log { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #46518F; min-height: 4.3rem; }
+.fly.bad { background: var(--red); }
+.stop h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.25; align-self: end; }
+.stop p { color: var(--soft); font-size: 1rem; line-height: 1.3; }
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; padding: 1.1rem 1.25rem; border-top: 1px solid var(--line); }
 
 /* Sections */
-section { padding-block: clamp(3.5rem, 8vw, 7rem); }
-section h2.big { font-size: clamp(2.3rem, 5vw, 4.25rem); font-weight: 800; font-stretch: 80%; line-height: .95; letter-spacing: -.02em; }
-.project {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  gap: .75rem 4rem; padding-block: 2.25rem; border-top: 2px solid var(--ink);
-}
-.projects .project:first-of-type { margin-top: clamp(2rem, 4vw, 3rem); }
-.project h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; font-stretch: 85%; line-height: 1.05; }
-.project h3 + p { color: var(--soft); margin-top: .35rem; }
-.project div > p { max-width: 38em; }
-.project .stack { margin-top: .9rem; font-weight: 600; }
-.lead h3 { font-size: clamp(2.5rem, 6vw, 5rem); font-stretch: 75%; font-weight: 800; line-height: .9; }
-.lead div:last-child > p:first-child { font-size: 1.3rem; line-height: 1.45; }
-
-.work { background: var(--mist); }
-.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem 4rem; }
-.cols h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
-.when { color: var(--soft); margin-top: .25rem; }
-.did li { padding-bottom: .9rem; max-width: 38em; }
-.edu { margin-top: 2.25rem; }
-
-dl { margin-top: clamp(2rem, 4vw, 3rem); }
-dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr); gap: .15rem 2rem; padding-block: .8rem; border-top: 1px solid #C3C9E2; align-items: baseline; }
+section { padding-top: clamp(3.5rem, 7vw, 5.5rem); }
+section h2.big { font: 700 clamp(1.6rem, 3.2vw, 2.25rem)/1.15 var(--code); letter-spacing: -.03em; margin-bottom: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; }
+.project h3 { font: 700 1.375rem/1.25 var(--code); letter-spacing: -.02em; }
+.project h3 + p { color: var(--c, var(--sky)); margin-bottom: .75rem; }
+.project .what { color: #D3DBF6; }
+.lead { grid-column: 1 / -1; padding: clamp(1.5rem, 3vw, 2.25rem); }
+.lead h3 { font-size: clamp(1.6rem, 3.4vw, 2.25rem); }
+.lead .what { font-size: 1.25rem; line-height: 1.5; max-width: 44em; }
+.stack { display: flex; flex-wrap: wrap; gap: .4rem; }
+.project .stack { margin-top: auto; padding-top: 1.1rem; }
+.stack li { font: 500 .9375rem/1.4 var(--code); padding: .25rem .6rem; border-radius: 5px; background: #22305F; color: #D9E1FB; }
+.job h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.25; }
+.when { color: var(--soft); }
+.did { margin: 1.1rem 0 2rem; }
+.did li { padding: 0 0 .6rem 1.6rem; max-width: 46em; position: relative; }
+.did li::before { content: "+"; position: absolute; left: .1rem; color: var(--green); font: 700 1rem/1.75 var(--code); }
+dl div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .4rem 1.5rem; padding-block: .7rem; }
 dt { color: var(--soft); }
-dd { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; line-height: 1.3; }
+dd { margin: 0; }
+.contact { margin-top: clamp(3.5rem, 7vw, 5.5rem); border-top: 1px solid var(--line); padding-bottom: 4rem; }
+.contact section { padding-top: 3rem; }
+.contact h2.big { margin-bottom: .5rem; }
+.contact p { font-size: 1.25rem; color: var(--soft); }
+.contact .phone { margin-top: 1.25rem; font-size: 1.125rem; }
 
-.contact { background: var(--ink); color: var(--white); }
-.contact :focus-visible { outline-color: var(--yellow); }
-.contact p { font-size: 1.3rem; max-width: 32em; line-height: 1.4; margin-top: 1rem; color: #DDE1F3; }
-.mail { display: inline-block; margin-top: 2rem; color: var(--yellow); font-size: clamp(1.25rem, 4.6vw, 3.5rem); font-weight: 700; font-stretch: 80%; line-height: 1.1; overflow-wrap: anywhere; }
-.contact ul { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 2rem; font-weight: 500; }
-.contact li a { display: inline-block; padding-block: .35rem; }
-
-@media (max-width: 760px) {
-  .nav { justify-content: space-between; gap: .25rem 1rem; }
-  .intro, .project, .cols { grid-template-columns: minmax(0, 1fr); }
-  .links { justify-content: flex-start; }
-  .controls, .controls button { width: 100%; }
-  .flow { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
-  .stop { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 1rem; align-content: center; }
-  .stop:not(:last-child)::after { top: 100%; left: 4.25rem; width: 0; height: 1.1rem; border-top: 0; border-left: 2px dashed #7480BE; }
-  .box { height: 3.75rem; grid-row: span 2; gap: 3px; padding: 0 6px; }
-  .msg { width: 12px; height: 28px; }
-  .stop h3 { margin: 0; align-self: end; }
+@media (min-width: 801px) and (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) {
+  .nav { justify-content: space-between; gap: 1rem; }
+  .panes, .grid { grid-template-columns: minmax(0, 1fr); }
+  .pipe { border-left: 0; }
+  .log { order: 1; }
+  .log { min-height: 21rem; font-size: .875rem; padding: 1rem; }
+  .log time { display: none; }
+  .log p { grid-template-columns: auto minmax(0, 1fr); }
+  .app { display: flex; flex-direction: column; }
+  .panes { display: contents; }
+  .controls { border-top: 0; border-bottom: 1px solid var(--line); }
+  .controls button { flex: 1 1 100%; }
   dl div { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .log p { animation: none; } .box { transition: none; } }
 </style>
 </head>
 <body>
@@ -169,35 +143,39 @@ dd { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; line-height: 1.
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <h1>Arunkumar Rajendran</h1>
-    <div class="intro">
-      <p>I’m a Java backend developer in Chennai. For more than three years I’ve built the APIs, queues and databases behind security, HR and payment products.</p>
-      <div class="links">
-        <a href="mailto:rajendranarunkumar477@gmail.com">Email me</a>
-        <a href="https://github.com/Arunkumar2835" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+    <h1>Arunkumar Rajendran<span aria-hidden="true">;</span></h1>
+    <p class="intro">I’m a Java backend developer in Chennai. For more than three years I’ve built the APIs, queues and databases behind security, HR and payment products.</p>
+    <div class="links">
+      <a class="main" href="mailto:rajendranarunkumar477@gmail.com">Email me</a>
+      <a href="https://github.com/Arunkumar2835" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener">LinkedIn</a>
     </div>
 
-    <div class="demo">
-      <div class="demo-head">
-        <div>
-          <h2>Try the kind of system I build</h2>
-          <p>A camera spots something and sends an event. Stop the consumer, send a few more, then start it again: nothing is lost.</p>
+    <div class="app">
+      <div class="bar"><span>PortfolioApplication.java</span><b>Running</b></div>
+      <div class="panes">
+        <div class="log" id="log" role="log" aria-label="Application log">
+          <p><time>00:00:00</time><i>INFO</i><span>Starting Arunkumar, Java backend developer</span></p>
+          <p><time>00:00:00</time><i>INFO</i><span>Loaded Spring Boot, RabbitMQ, Kafka, PostgreSQL</span></p>
+          <p><time>00:00:00</time><i>INFO</i><span>Location is Chennai, India</span></p>
+          <p><time>00:00:00</time><i>INFO</i><span>Started with 3+ years of experience</span></p>
+          <p><time>00:00:00</time><i>INFO</i><span>Ready. Press “Send event” to try this demo.</span></p>
         </div>
-        <div class="controls">
-          <button class="main" id="send">Send event</button>
-          <button id="bad">Send without a token</button>
-          <button id="toggle">Stop consumer</button>
+        <div class="pipe">
+          <p>Stop the consumer, send a few events, then start it again. Nothing is lost.</p>
+          <div class="flow">
+            <div class="stop"><div class="box" id="api">API</div><h3>Spring Boot</h3><p>Checks the token</p></div>
+            <div class="stop"><div class="box" id="queue"></div><h3>RabbitMQ</h3><p id="qtext">Empty</p></div>
+            <div class="stop"><div class="box" id="worker">On</div><h3>Consumer</h3><p>One at a time</p></div>
+            <div class="stop"><div class="box" id="db">0</div><h3>PostgreSQL</h3><p>Events saved</p></div>
+          </div>
         </div>
       </div>
-      <div class="flow">
-        <div class="stop"><div class="box" id="api">API</div><h3>Spring Boot API</h3><p>Checks the token</p></div>
-        <div class="stop"><div class="box" id="queue"></div><h3>RabbitMQ queue</h3><p id="qtext">Empty</p></div>
-        <div class="stop"><div class="box" id="worker">On</div><h3>Consumer</h3><p>Handles one at a time</p></div>
-        <div class="stop"><div class="box" id="db">0</div><h3>PostgreSQL</h3><p>Events saved</p></div>
+      <div class="controls">
+        <button class="main" id="send">Send event</button>
+        <button id="bad">Send without a token</button>
+        <button id="toggle">Stop consumer</button>
       </div>
-      <p class="log" id="log" role="status">Ready. This is a simulation running in your browser.</p>
     </div>
   </div>
 </header>
@@ -206,50 +184,42 @@ dd { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; line-height: 1.
 <section class="projects" id="projects">
   <div class="wrap">
     <h2 class="big">Projects</h2>
+    <div class="grid">
 
-    <article class="project lead">
-      <div><h3>Mirador AI</h3><p>Security monitoring with AI cameras</p></div>
-      <div>
-        <p>The AI models detect; my backend makes sure each detection is stored and the right people hear about it. I built the RabbitMQ subscribers that take in events, the PostgreSQL schemas that hold them, and the flows for alerts, audit logs and live notifications.</p>
-        <p class="stack">Spring Boot, RabbitMQ, PostgreSQL</p>
-      </div>
+    <article class="project lead" style="--c:var(--green)">
+      <h3>Mirador AI</h3><p>Security monitoring with AI cameras</p>
+      <p class="what">The AI models detect; my backend makes sure each detection is stored and the right people hear about it. I built the RabbitMQ subscribers that take in events, the PostgreSQL schemas that hold them, and the flows for alerts, audit logs and live notifications.</p>
+      <ul class="stack"><li>Spring Boot</li><li>RabbitMQ</li><li>PostgreSQL</li></ul>
     </article>
 
-    <article class="project">
-      <div><h3>Nucleus</h3><p>HR and operations platform for Microsoft, a client</p></div>
-      <div>
-        <p>Backend APIs for attendance, timesheets, task assignment, asset management, performance reviews and training records.</p>
-        <p class="stack">Spring Boot, JPA, MySQL, PostgreSQL</p>
-      </div>
+    <article class="project" style="--c:var(--sky)">
+      <h3>Nucleus</h3><p>HR and operations platform for Microsoft, a client</p>
+      <p class="what">Backend APIs for attendance, timesheets, task assignment, asset management, performance reviews and training records.</p>
+      <ul class="stack"><li>Spring Boot</li><li>JPA</li><li>MySQL</li><li>PostgreSQL</li></ul>
     </article>
 
-    <article class="project">
-      <div><h3>TOSS</h3><p>Card offers and EMI management</p></div>
-      <div>
-        <p>Services for offers, EMI schemes, card types and NBFC integrations, with APIs to map merchants, onboard stores and link accounts. Every request is validated on the server.</p>
-        <p class="stack">Spring Boot, REST, MySQL</p>
-      </div>
+    <article class="project" style="--c:var(--amber)">
+      <h3>TOSS</h3><p>Card offers and EMI management</p>
+      <p class="what">Services for offers, EMI schemes, card types and NBFC integrations, with APIs to map merchants, onboard stores and link accounts. Every request is validated on the server.</p>
+      <ul class="stack"><li>Spring Boot</li><li>REST</li><li>MySQL</li></ul>
     </article>
 
-    <article class="project">
-      <div><h3>EntitleGuard</h3><p>Warranties and service contracts</p></div>
-      <div>
-        <p>Secure APIs where each role sees only what it should. The system also emails customers and generates their contract documents as PDFs.</p>
-        <p class="stack">Spring Security, JWT, PostgreSQL, iText PDF</p>
-      </div>
+    <article class="project" style="--c:var(--red)">
+      <h3>EntitleGuard</h3><p>Warranties and service contracts</p>
+      <p class="what">Secure APIs where each role sees only what it should. The system also emails customers and generates their contract documents as PDFs.</p>
+      <ul class="stack"><li>Spring Security</li><li>JWT</li><li>PostgreSQL</li><li>iText PDF</li></ul>
     </article>
+    </div>
   </div>
 </section>
 
-<section class="work" id="experience">
-  <div class="wrap cols">
-    <div>
-      <h2 class="big">Experience</h2>
-    </div>
-    <div>
+<section id="experience">
+  <div class="wrap">
+    <h2 class="big">Experience</h2>
+    <div class="job">
       <h3>Java Backend Developer, Furtim Technologies</h3>
       <p class="when">September 2023 to present, Chennai</p>
-      <ul class="did" style="margin-top:1.5rem">
+      <ul class="did">
         <li>Build and maintain REST APIs with request validation, consistent errors and secure responses.</li>
         <li>Added JWT login and role-based access across several enterprise products.</li>
         <li>Moved slow work onto RabbitMQ so services don’t wait on each other.</li>
@@ -268,12 +238,12 @@ dd { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; line-height: 1.
   <div class="wrap">
     <h2 class="big">Skills</h2>
     <dl>
-      <div><dt>Languages</dt><dd>Java, Python, SQL</dd></div>
-      <div><dt>Frameworks</dt><dd>Spring Boot, Spring Security, Spring MVC, Spring Data JPA, Hibernate</dd></div>
-      <div><dt>Messaging</dt><dd>RabbitMQ, Kafka</dd></div>
-      <div><dt>Databases</dt><dd>PostgreSQL, MySQL, query tuning, indexing</dd></div>
-      <div><dt>Security</dt><dd>JWT, role-based access control</dd></div>
-      <div><dt>Tools</dt><dd>Git, Maven, Postman</dd></div>
+      <div><dt>Languages</dt><dd><ul class="stack"><li>Java</li><li>Python</li><li>SQL</li></ul></dd></div>
+      <div><dt>Frameworks</dt><dd><ul class="stack"><li>Spring Boot</li><li>Spring Security</li><li>Spring MVC</li><li>Spring Data JPA</li><li>Hibernate</li></ul></dd></div>
+      <div><dt>Messaging</dt><dd><ul class="stack"><li>RabbitMQ</li><li>Kafka</li></ul></dd></div>
+      <div><dt>Databases</dt><dd><ul class="stack"><li>PostgreSQL</li><li>MySQL</li><li>Query tuning</li><li>Indexing</li></ul></dd></div>
+      <div><dt>Security</dt><dd><ul class="stack"><li>JWT</li><li>Role-based access control</li></ul></dd></div>
+      <div><dt>Tools</dt><dd><ul class="stack"><li>Git</li><li>Maven</li><li>Postman</li></ul></dd></div>
     </dl>
   </div>
 </section>
@@ -283,12 +253,12 @@ dd { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; line-height: 1.
   <section class="wrap">
     <h2 class="big">Contact</h2>
     <p>Building something that needs a dependable backend? Tell me about it.</p>
-    <a class="mail" href="mailto:rajendranarunkumar477@gmail.com">rajendranarunkumar477@gmail.com</a>
-    <ul>
-      <li><a href="tel:+918778743516">+91 87787 43516</a></li>
-      <li><a href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/Arunkumar2835" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
+    <div class="links">
+      <a class="main" href="mailto:rajendranarunkumar477@gmail.com">Email me</a>
+      <a href="https://github.com/Arunkumar2835" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="phone"><a href="tel:+918778743516">+91 87787 43516</a></p>
   </section>
 </footer>
 
@@ -300,7 +270,20 @@ dd { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; line-height: 1.
   const MAX = 12;
   let running = true, busy = false, saved = 0, inFlight = 0;
   const waiting = () => queue.children.length;
-  const say = text => { $('log').textContent = text; };
+  const clock = () => new Date().toLocaleTimeString('en-GB');
+  document.querySelectorAll('#log time').forEach(t => { t.textContent = clock(); });
+  function say(text, level = 'INFO') {
+    const log = $('log'), line = document.createElement('p');
+    log.classList.add('live');
+    if (level === 'WARN') line.className = 'warn';
+    for (const [tag, value] of [['time', clock()], ['i', level], ['span', text]]) {
+      const part = document.createElement(tag);
+      part.textContent = value;
+      line.append(part);
+    }
+    log.append(line);
+    while (log.children.length > 8) log.firstElementChild.remove();
+  }
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   function flash(el, kind) {
@@ -330,13 +313,13 @@ dd { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; line-height: 1.
 
   async function send() {
     if (waiting() + inFlight >= MAX) {
-      say('The queue in this demo holds ' + MAX + ' events. Start the consumer to clear it.');
+      say('The queue in this demo holds ' + MAX + ' events. Start the consumer to clear it.', 'WARN');
       return;
     }
     inFlight++;
     flash(api, 'ok');
-    say(running ? 'Token is valid. The API puts the event on the queue and replies straight away.'
-                : 'The consumer is stopped, but the API still accepts the event. It waits in the queue.');
+    say(running ? 'Token is valid. Event added to the queue.'
+                : 'Event accepted. It waits in the queue.');
     await fly(api, queue);
     inFlight--;
     const m = document.createElement('span');
@@ -360,8 +343,8 @@ dd { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; line-height: 1.
       await fly(worker, db);
       db.textContent = ++saved;
       flash(db, 'ok');
-      say(waiting() ? 'Saved. The consumer takes the next event.'
-                    : 'Saved to the database, and the alert goes out. The queue is empty.');
+      say(waiting() ? 'Event saved. Taking the next one.'
+                    : 'Event saved and alert sent. Queue is empty.');
     }
     busy = false;
   }
@@ -369,7 +352,7 @@ dd { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; line-height: 1.
   $('send').onclick = send;
   $('bad').onclick = () => {
     flash(api, 'bad');
-    say('401 Unauthorized. There is no token, so the event never reaches the queue.');
+    say('401 Unauthorized. The event never reaches the queue.', 'WARN');
     fly(api, queue, true);
   };
   $('toggle').onclick = () => {
@@ -377,8 +360,8 @@ dd { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; line-height: 1.
     worker.textContent = running ? 'On' : 'Off';
     worker.classList.toggle('off', !running);
     $('toggle').textContent = running ? 'Stop consumer' : 'Start consumer';
-    say(running ? (waiting() ? 'The consumer is back and works through everything that waited.' : 'The consumer is running.')
-                : 'The consumer is stopped. Send a few events and watch them wait.');
+    say(running ? (waiting() ? 'Consumer started. Working through the queue.' : 'Consumer started.')
+                : 'Consumer stopped. Events will wait in the queue.');
     drain();
   };
 })();
