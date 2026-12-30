@@ -1,6 +1,6 @@
 # Portfolio of Arunkumar Rajendran
 
-Live at https://arunkumar2835.github.io. Plain HTML, CSS and JavaScript, with no build step.
+Live at https://arunkumar2835.github.io. Plain HTML, CSS and JavaScript, with no build step and no libraries.
 
 ## Run it on your computer
 
@@ -12,18 +12,15 @@ Then open http://localhost:8000.
 
 ## Deploy
 
-Push to `main`. GitHub Pages publishes the site in a minute or two.
+Push to `main`. GitHub Pages publishes the site in a few minutes.
 
 ## Where things are
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | All the text and the project illustrations |
-| `css/styles.css` | Colours, type and layout. Colours are at the top |
-| `js/main.js` | Theme switch, phone menu, scroll effects, copy email |
-| `js/robot.js` | The robot arm demo |
-| `images/`, `fonts/` | Photo, link preview, icon and the Anek Latin font |
-
-## Add a resume
-
-Put `resume.pdf` in this folder, then add the button described in the comment in `index.html`.
+| `index.html` | All the text, icons and graphics |
+| `css/styles.css` | Colours, type, layout and motion. Colours are at the top |
+| `js/main.js` | Menu, scroll effects, hero graphic, skill lookup, background |
+| `js/robot.js` | The robot queue demo |
+| `Arunkumar-Rajendran-Resume.pdf` | The file behind "Download resume". Replace it to update |
+| `images/`, `fonts/` | Photo, link preview, icon, and the Sora and Inter fonts |

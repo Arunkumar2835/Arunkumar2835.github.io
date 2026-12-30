@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,23 +9,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arunkumar2835.github.io/">
 <meta property="og:title" content="Arunkumar Rajendran, Java backend developer">
-<meta property="og:description" content="Projects, experience and a small robot that shows how message queues work.">
+<meta property="og:description" content="Spring Boot, RabbitMQ, Kafka and PostgreSQL systems for AI security, HR, fintech and warranty products.">
 <meta property="og:image" content="https://arunkumar2835.github.io/images/og.png">
-<meta property="og:image:alt" content="Arunkumar Rajendran, Java backend developer, beside a robot arm">
+<meta property="og:image:alt" content="Arunkumar Rajendran, Java backend developer, beside a glowing 3D diagram of backend systems">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050A1C">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
-<script>
-  // Runs before first paint so the theme never flashes.
-  (() => {
-    const root = document.documentElement;
-    let saved = null;
-    try { saved = localStorage.getItem('theme'); } catch {}
-    root.classList.add('js');
-    if (saved === 'dark') root.dataset.theme = 'dark';
-  })();
-</script>
+<script>document.documentElement.classList.add('js');</script>
 <script src="js/main.js" defer></script>
 <script src="js/robot.js" defer></script>
 <script type="application/ld+json">
@@ -45,24 +38,21 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="pulses" aria-hidden="true"></canvas>
+<!-- Icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol><symbol id="i-stream" viewBox="0 0 24 24"><path d="M2 7c4-4 6 4 10 0s6 4 10 0M2 13c4-4 6 4 10 0s6 4 10 0M2 19c4-4 6 4 10 0s6 4 10 0"/></symbol><symbol id="i-lam" viewBox="0 0 24 24"><path d="M6 4h3l8 16M11 10L6 20"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8 12l3 3 5-6"/></symbol><symbol id="i-window" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M6 6.5h.01M9 6.5h.01"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></symbol><symbol id="i-api" viewBox="0 0 24 24"><path d="M8 4c-3 0-3 2-3 4s0 4-3 4c3 0 3 2 3 4s0 4 3 4M16 4c3 0 3 2 3 4s0 4 3 4c-3 0-3 2-3 4s0 4-3 4M9 12h.01M12 12h.01M15 12h.01"/></symbol><symbol id="i-hexes" viewBox="0 0 24 24"><path d="M8 3l4 2.5v4.5L8 12.500 4 10V5.500zM16 11l4 2.500V18l-4 2.500L12 18v-4.500zM10 12l2 2"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-queue" viewBox="0 0 24 24"><path d="M3 6h4v12H3zM10 6h4v12h-4zM17 6h4v12h-4z"/></symbol><symbol id="i-log" viewBox="0 0 24 24"><path d="M3 6h12M3 12h18M3 18h8M18 6h3M14 18h7"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><path d="M4 6c0-4 16-4 16 0s-16 4-16 0zM4 6v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></symbol><symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6c0-4 16-4 16 0s-16 4-16 0zM4 6v12c0 4 16 4 16 0V6M8 13h8M8 17h8"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 18a9 9 0 1 1 18 0M12 18l4-7"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15 15l6 6M7 10h6"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M8 9a5 5 0 1 0 0 8 5 5 0 0 0 0-8zM12 13h10M18 13v4M22 13v3"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM2 21c0-8 14-8 14 0M16 5a3.500 3.500 0 0 1 0 7M19 15c2 1 3 3 3 6"/></symbol><symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 9c0 6-8 4-11 7"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7zM10 13l11-10"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v5h5M8 12h8M8 16h6"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></symbol><symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 9v6M12 9v6M17 9v6"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1 0-10 6 6 0 0 1 11 1 4.500 4.500 0 0 1 0 9z"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></symbol><symbol id="i-brief" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 13h18"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><path d="M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-9 16-9 16 0"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/></symbol></svg>
 
 <header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="#top">Arunkumar R</a>
+    <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l16 9v18l-16 9-16-9V11z" fill="#0F1D4D" stroke="#22D3F5" stroke-width="2"/><path d="M12 28l8-17 8 17M15 22h10" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>Arunkumar R</a>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="#about">About</a>
+      <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="btn icon needs-js" id="theme-btn" type="button" aria-label="Switch theme">
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
-    </button>
-    <button class="btn icon menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <button class="btn square menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></button>
   </div>
 </header>
 
@@ -70,20 +60,54 @@
   <div class="hero" id="top">
     <div class="wrap">
       <div>
-        <img class="photo" src="images/arunkumar.jpg" width="398" height="398" alt="Arunkumar Rajendran, smiling, in a dark suit and tie">
-        <h1>Arunkumar Rajendran</h1>
-        <p class="role">Java Backend Developer in Chennai</p>
+        <div class="id">
+          <div class="portrait"><img src="images/arunkumar.jpg" width="398" height="398" alt="Arunkumar Rajendran, smiling, in a dark suit and tie"><svg data-moves viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="ring"><stop stop-color="#22D3F5"/><stop offset="1" stop-color="#FF4FC3"/></linearGradient></defs><circle cx="100" cy="100" r="82" fill="none" stroke="url(#ring)" stroke-width="3"/><g class="spin fill-box"><circle cx="100" cy="100" r="93" fill="none" stroke="#22D3F5" stroke-width="3" stroke-dasharray="80 24 12 30"/></g><g class="spin back fill-box"><circle cx="100" cy="100" r="101" fill="none" stroke="#9B70FF" stroke-width="2" stroke-dasharray="3 11"/></g></svg></div>
+          <div>
+            <p class="status">Available for opportunities</p>
+            <p class="where">Chennai, India</p>
+          </div>
+        </div>
+        <h1><span>Arunkumar</span> <span class="grad">Rajendran</span></h1>
+        <p class="role">Java Backend Developer</p>
         <p class="intro">For more than three years I’ve built the APIs, queues and databases behind security, HR and payment products.</p>
-        <!-- Resume: add resume.pdf to this folder, then put this line inside .actions:
-             <a class="btn" href="resume.pdf" target="_blank" rel="noopener">View resume</a> -->
-        <div class="actions hero-links">
-          <a class="btn main" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></svg>Contact me</a>
-          <a class="btn" href="https://github.com/Arunkumar2835" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>GitHub</a>
-          <a class="btn" href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>LinkedIn</a>
+        <div class="actions">
+          <a class="btn main" href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Contact me</a>
+          <a class="btn" href="Arunkumar-Rajendran-Resume.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Download resume</a>
+        </div>
+        <div class="actions" style="margin-top:.7rem">
+          <a class="btn" href="https://github.com/Arunkumar2835" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>LinkedIn</a>
+          <a class="btn" href="mailto:rajendranarunkumar477@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
         </div>
       </div>
+      <div class="arch" id="arch" data-tilt>
+        <div class="arch-tilt"><svg data-moves viewBox="-425 -345 850 690" role="group" aria-label="Diagram of the backend systems I build, with Java and Spring Boot at the centre">
+<defs><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#22D3F5" stop-opacity=".34"/><stop offset="1" stop-color="#9B70FF" stop-opacity="0"/></linearGradient></defs>
+<g transform="matrix(.866 .5 -.866 .5 0 0)"><g stroke="#5B7BE0" stroke-opacity=".2"><path d="M-300-330V330M-330 -300H330"/><path d="M-240-330V330M-330 -240H330"/><path d="M-180-330V330M-330 -180H330"/><path d="M-120-330V330M-330 -120H330"/><path d="M-60-330V330M-330 -60H330"/><path d="M0-330V330M-330 0H330"/><path d="M60-330V330M-330 60H330"/><path d="M120-330V330M-330 120H330"/><path d="M180-330V330M-330 180H330"/><path d="M240-330V330M-330 240H330"/><path d="M300-330V330M-330 300H330"/></g>
+<circle r="318" fill="none" stroke="#9B70FF" stroke-opacity=".5" stroke-width="2" class="spin" stroke-dasharray="120 26 8 26"/>
+<circle r="150" fill="none" stroke="#22D3F5" stroke-opacity=".75" stroke-width="3" class="spin back" stroke-dasharray="60 16"/>
+<circle r="128" fill="#4B8BFF" fill-opacity=".1" stroke="#FF4FC3" stroke-opacity=".7" stroke-width="2" class="spin fast" stroke-dasharray="4 14"/><g class="route" data-id="kafka"><path class="wire-glow" d="M-70-70L-190-190" stroke="#9B70FF"/><path class="wire" d="M-70-70L-190-190" stroke="#9B70FF"/><path class="wire-flow" d="M-70-70L-190-190"/><rect class="mover" x="-7" y="-7" width="14" height="14" fill="#fff" stroke="#9B70FF" stroke-width="4"><animateMotion dur="3.3s" repeatCount="indefinite" path="M-70-70L-190-190"/></rect><circle cx="-218" cy="-218" r="56" fill="#9B70FF" fill-opacity=".1" stroke="#9B70FF" stroke-opacity=".5"/></g><g class="route" data-id="micro"><path class="wire-glow" d="M-70 0H-205" stroke="#4B8BFF"/><path class="wire" d="M-70 0H-205" stroke="#4B8BFF"/><path class="wire-flow" d="M-70 0H-205"/><rect class="mover" x="-7" y="-7" width="14" height="14" fill="#fff" stroke="#4B8BFF" stroke-width="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M-70 0H-205"/></rect><circle cx="-240" cy="0" r="56" fill="#4B8BFF" fill-opacity=".1" stroke="#4B8BFF" stroke-opacity=".5"/></g><g class="route" data-id="rabbit"><path class="wire-glow" d="M0-70V-205" stroke="#FF4FC3"/><path class="wire" d="M0-70V-205" stroke="#FF4FC3"/><path class="wire-flow" d="M0-70V-205"/><rect class="mover" x="-7" y="-7" width="14" height="14" fill="#fff" stroke="#FF4FC3" stroke-width="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M0-70V-205"/></rect><circle cx="0" cy="-240" r="56" fill="#FF4FC3" fill-opacity=".1" stroke="#FF4FC3" stroke-opacity=".5"/></g><g class="route" data-id="rest"><path class="wire-glow" d="M-160 160L-70 70" stroke="#22D3F5"/><path class="wire" d="M-160 160L-70 70" stroke="#22D3F5"/><path class="wire-flow" d="M-160 160L-70 70"/><rect class="mover" x="-7" y="-7" width="14" height="14" fill="#fff" stroke="#22D3F5" stroke-width="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M-160 160L-70 70"/></rect><circle cx="-190" cy="190" r="56" fill="#22D3F5" fill-opacity=".1" stroke="#22D3F5" stroke-opacity=".5"/></g><g class="route" data-id="pg"><path class="wire-glow" d="M70-70L160-160" stroke="#22D3F5"/><path class="wire" d="M70-70L160-160" stroke="#22D3F5"/><path class="wire-flow" d="M70-70L160-160"/><rect class="mover" x="-7" y="-7" width="14" height="14" fill="#fff" stroke="#22D3F5" stroke-width="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M70-70L160-160"/></rect><circle cx="190" cy="-190" r="56" fill="#22D3F5" fill-opacity=".1" stroke="#22D3F5" stroke-opacity=".5"/></g><g class="route" data-id="aws"><path class="wire-glow" d="M0 205V70" stroke="#9B70FF"/><path class="wire" d="M0 205V70" stroke="#9B70FF" stroke-dasharray='3 9'/><circle cx="0" cy="240" r="56" fill="#9B70FF" fill-opacity=".1" stroke="#9B70FF" stroke-opacity=".5"/></g><g class="route" data-id="mysql"><path class="wire-glow" d="M70 0H205" stroke="#4B8BFF"/><path class="wire" d="M70 0H205" stroke="#4B8BFF"/><path class="wire-flow" d="M70 0H205"/><rect class="mover" x="-7" y="-7" width="14" height="14" fill="#fff" stroke="#4B8BFF" stroke-width="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M70 0H205"/></rect><circle cx="240" cy="0" r="56" fill="#4B8BFF" fill-opacity=".1" stroke="#4B8BFF" stroke-opacity=".5"/></g><g class="route" data-id="docker"><path class="wire-glow" d="M70 70L162 162" stroke="#FF4FC3"/><path class="wire" d="M70 70L162 162" stroke="#FF4FC3" stroke-dasharray='3 9'/><circle cx="190" cy="190" r="56" fill="#FF4FC3" fill-opacity=".1" stroke="#FF4FC3" stroke-opacity=".5"/></g></g><g class="node" data-id="kafka" data-name="Kafka" data-text="Streams events between services so nothing is missed." tabindex="0" role="button" aria-label="Kafka: Streams events between services so nothing is missed."><rect class="halo" x="-78" y="-306" width="156" height="136" rx="8"/><g class="body"><g class="bob" style="animation-delay:-0.0s"><path d="M-62.4 -240.0L0.0 -204.0L0.0 -182.0L-62.4 -218.0z" fill="#0A1538" fill-opacity="1" stroke="#9B70FF" stroke-width="2" stroke-linejoin="round"/><path d="M62.4 -240.0L0.0 -204.0L0.0 -182.0L62.4 -218.0z" fill="#070E28" fill-opacity="1" stroke="#9B70FF" stroke-width="2" stroke-linejoin="round"/><path d="M0.0 -276.0L62.4 -240.0L0.0 -204.0L-62.4 -240.0z" fill="#0F1D4D" fill-opacity="1" stroke="#9B70FF" stroke-width="2" stroke-linejoin="round"/><path d="M-50.2 -258.0L0.0 -229.0L0.0 -219.0L-50.2 -248.0z" fill="#0A1538" fill-opacity="1" stroke="#9B70FF" stroke-width="2" stroke-linejoin="round"/><path d="M50.2 -258.0L0.0 -229.0L0.0 -219.0L50.2 -248.0z" fill="#070E28" fill-opacity="1" stroke="#9B70FF" stroke-width="2" stroke-linejoin="round"/><path d="M0.0 -287.0L50.2 -258.0L0.0 -229.0L-50.2 -258.0z" fill="#1A2F78" fill-opacity="1" stroke="#9B70FF" stroke-width="2" stroke-linejoin="round"/><g transform="translate(0.0 -258.0) matrix(.866 .5 -.866 .5 0 0)"><svg x="-19.0" y="-19.0" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-log"/></svg></g></g><text x="0" y="-310">Kafka</text></g></g><g class="node" data-id="micro" data-name="Microservices" data-text="Small services that can be changed and deployed on their own." tabindex="0" role="button" aria-label="Microservices: Small services that can be changed and deployed on their own."><rect class="halo" x="-286" y="-208" width="156" height="136" rx="8"/><g class="body"><g class="bob" style="animation-delay:-0.7s"><path d="M-270.2 -142.0L-207.8 -106.0L-207.8 -84.0L-270.2 -120.0z" fill="#0A1538" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/><path d="M-145.5 -142.0L-207.8 -106.0L-207.8 -84.0L-145.5 -120.0z" fill="#070E28" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/><path d="M-207.8 -178.0L-145.5 -142.0L-207.8 -106.0L-270.2 -142.0z" fill="#0F1D4D" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/><path d="M-258.1 -160.0L-207.8 -131.0L-207.8 -121.0L-258.1 -150.0z" fill="#0A1538" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/><path d="M-157.6 -160.0L-207.8 -131.0L-207.8 -121.0L-157.6 -150.0z" fill="#070E28" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/><path d="M-207.8 -189.0L-157.6 -160.0L-207.8 -131.0L-258.1 -160.0z" fill="#1A2F78" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/><g transform="translate(-207.8 -160.0) matrix(.866 .5 -.866 .5 0 0)"><svg x="-19.0" y="-19.0" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-hexes"/></svg></g></g><text x="-208" y="-212">Microservices</text></g></g><g class="node" data-id="rabbit" data-name="RabbitMQ" data-text="Holds work in queues, so slow tasks never block a request." tabindex="0" role="button" aria-label="RabbitMQ: Holds work in queues, so slow tasks never block a request."><rect class="halo" x="130" y="-208" width="156" height="136" rx="8"/><g class="body"><g class="bob" style="animation-delay:-1.4s"><path d="M145.5 -142.0L207.8 -106.0L207.8 -84.0L145.5 -120.0z" fill="#0A1538" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/><path d="M270.2 -142.0L207.8 -106.0L207.8 -84.0L270.2 -120.0z" fill="#070E28" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/><path d="M207.8 -178.0L270.2 -142.0L207.8 -106.0L145.5 -142.0z" fill="#0F1D4D" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/><path d="M157.6 -160.0L207.8 -131.0L207.8 -121.0L157.6 -150.0z" fill="#0A1538" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/><path d="M258.1 -160.0L207.8 -131.0L207.8 -121.0L258.1 -150.0z" fill="#070E28" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/><path d="M207.8 -189.0L258.1 -160.0L207.8 -131.0L157.6 -160.0z" fill="#1A2F78" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/><g transform="translate(207.8 -160.0) matrix(.866 .5 -.866 .5 0 0)"><svg x="-19.0" y="-19.0" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-queue"/></svg></g></g><text x="208" y="-212">RabbitMQ</text></g></g><g class="node" data-id="core" data-name="Java and Spring Boot" data-text="The core of what I build: APIs, security rules and business logic." tabindex="0" role="button" aria-label="Java and Spring Boot: the core of what I build"><rect class="halo" x="-140" y="-150" width="280" height="235" rx="8"/><g class="body">
+<path d="M-122 0L0-300 122 0z" fill="url(#beam)"/><path d="M-121.2 -34.0L0.0 36.0L0.0 70.0L-121.2 0.0z" fill="#0A1538" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/><path d="M121.2 -34.0L0.0 36.0L0.0 70.0L121.2 0.0z" fill="#070E28" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/><path d="M0.0 -104.0L121.2 -34.0L0.0 36.0L-121.2 -34.0z" fill="#10205A" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/><g class="bob"><path d="M-100.5 -78.0L0.0 -20.0L0.0 10.0L-100.5 -48.0z" fill="#0A1538" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/><path d="M100.5 -78.0L0.0 -20.0L0.0 10.0L100.5 -48.0z" fill="#070E28" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/><path d="M0.0 -136.0L100.5 -78.0L0.0 -20.0L-100.5 -78.0z" fill="#17388F" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/><path d="M-72.7 -100.0L0.0 -58.0L0.0 -46.0L-72.7 -88.0z" fill="#0A1538" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/><path d="M72.7 -100.0L0.0 -58.0L0.0 -46.0L72.7 -88.0z" fill="#070E28" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/><path d="M0.0 -142.0L72.7 -100.0L0.0 -58.0L-72.7 -100.0z" fill="#2A2C86" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/><g transform="translate(0.0 -100.0) matrix(.866 .5 -.866 .5 0 0)"><svg x="-28.0" y="-28.0" width="56" height="56" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-gear"/></svg></g></g>
+<g transform="translate(-62.4 24.0) matrix(.866 .5 0 1 0 0)"><text y="0" style="font-size:25px">Java</text></g><g transform="translate(58.9 26.0) matrix(.866 -.5 0 1 0 0)"><text y="0" style="font-size:25px">Java</text></g>
+<g class="bob"><g transform="translate(-52.0 -29.0) matrix(.866 .5 0 1 0 0)"><text style="font-size:22px">Spring</text></g><g transform="translate(48.5 -27.0) matrix(.866 -.5 0 1 0 0)"><text style="font-size:22px">Boot</text></g></g></g></g><g class="node" data-id="rest" data-name="REST API" data-text="Where requests come in. Every one is validated and checked for a token." tabindex="0" role="button" aria-label="REST API: Where requests come in. Every one is validated and checked for a token."><rect class="halo" x="-407" y="-88" width="156" height="136" rx="8"/><g class="body"><g class="bob" style="animation-delay:-2.1s"><path d="M-391.4 -22.0L-329.1 14.0L-329.1 36.0L-391.4 0.0z" fill="#0A1538" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/><path d="M-266.7 -22.0L-329.1 14.0L-329.1 36.0L-266.7 0.0z" fill="#070E28" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/><path d="M-329.1 -58.0L-266.7 -22.0L-329.1 14.0L-391.4 -22.0z" fill="#0F1D4D" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/><path d="M-379.3 -40.0L-329.1 -11.0L-329.1 -1.0L-379.3 -30.0z" fill="#0A1538" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/><path d="M-278.9 -40.0L-329.1 -11.0L-329.1 -1.0L-278.9 -30.0z" fill="#070E28" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/><path d="M-329.1 -69.0L-278.9 -40.0L-329.1 -11.0L-379.3 -40.0z" fill="#1A2F78" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/><g transform="translate(-329.1 -40.0) matrix(.866 .5 -.866 .5 0 0)"><svg x="-19.0" y="-19.0" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-api"/></svg></g></g><text x="-329" y="70">REST API</text></g></g><g class="node" data-id="pg" data-name="PostgreSQL" data-text="Stores events and business data, with indexes tuned for volume." tabindex="0" role="button" aria-label="PostgreSQL: Stores events and business data, with indexes tuned for volume."><rect class="halo" x="251" y="-88" width="156" height="136" rx="8"/><g class="body"><g class="bob" style="animation-delay:-2.8s"><path d="M282.1 -8.0V8.0A47 24 0 0 0 376.1 8.0V-8.0" fill="#0A1538" stroke="#22D3F5" stroke-width="2"/><ellipse cx="329.1" cy="-8.0" rx="47" ry="24" fill="#13245C" stroke="#22D3F5" stroke-width="2"/><circle cx="307.1" cy="21.0" r="3" fill="#3DF0A5"/><path d="M319.1 25.0h18" stroke="#22D3F5" stroke-width="2"/><path d="M282.1 -29.0V-13.0A47 24 0 0 0 376.1 -13.0V-29.0" fill="#0A1538" stroke="#22D3F5" stroke-width="2"/><ellipse cx="329.1" cy="-29.0" rx="47" ry="24" fill="#13245C" stroke="#22D3F5" stroke-width="2"/><circle cx="307.1" cy="0.0" r="3" fill="#3DF0A5"/><path d="M319.1 4.0h24" stroke="#22D3F5" stroke-width="2"/><path d="M282.1 -50.0V-34.0A47 24 0 0 0 376.1 -34.0V-50.0" fill="#0A1538" stroke="#22D3F5" stroke-width="2"/><ellipse cx="329.1" cy="-50.0" rx="47" ry="24" fill="#13245C" stroke="#22D3F5" stroke-width="2"/><circle cx="307.1" cy="-21.0" r="3" fill="#3DF0A5"/><path d="M319.1 -17.0h30" stroke="#22D3F5" stroke-width="2"/></g><text x="329" y="-92">PostgreSQL</text></g></g><g class="node" data-id="aws" data-name="AWS" data-text="I’m learning this now." tabindex="0" role="button" aria-label="AWS: I’m learning this now."><rect class="halo" x="-286" y="32" width="156" height="136" rx="8"/><g class="body"><g class="bob" style="animation-delay:-3.5s"><path d="M-270.2 106.0L-207.8 142.0L-207.8 156.0L-270.2 120.0z" fill="#0A1538" fill-opacity="0.55" stroke="#9B70FF" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><path d="M-145.5 106.0L-207.8 142.0L-207.8 156.0L-145.5 120.0z" fill="#070E28" fill-opacity="0.55" stroke="#9B70FF" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><path d="M-207.8 70.0L-145.5 106.0L-207.8 142.0L-270.2 106.0z" fill="#0B1536" fill-opacity="0.55" stroke="#9B70FF" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><g transform="translate(-207.8 106.0) matrix(.866 .5 -.866 .5 0 0)"><svg x="-21.0" y="-21.0" width="42" height="42" fill="none" stroke="#9B70FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-cloud"/></svg></g></g><text x="-208" y="190">AWS</text><text class="sub" x="-208" y="215">learning</text></g></g><g class="node" data-id="mysql" data-name="MySQL" data-text="Backs the HR and card offer products." tabindex="0" role="button" aria-label="MySQL: Backs the HR and card offer products."><rect class="halo" x="130" y="32" width="156" height="136" rx="8"/><g class="body"><g class="bob" style="animation-delay:-4.2s"><path d="M160.8 112.0V128.0A47 24 0 0 0 254.8 128.0V112.0" fill="#0A1538" stroke="#4B8BFF" stroke-width="2"/><ellipse cx="207.8" cy="112.0" rx="47" ry="24" fill="#13245C" stroke="#4B8BFF" stroke-width="2"/><circle cx="185.8" cy="141.0" r="3" fill="#3DF0A5"/><path d="M197.8 145.0h18" stroke="#4B8BFF" stroke-width="2"/><path d="M160.8 91.0V107.0A47 24 0 0 0 254.8 107.0V91.0" fill="#0A1538" stroke="#4B8BFF" stroke-width="2"/><ellipse cx="207.8" cy="91.0" rx="47" ry="24" fill="#13245C" stroke="#4B8BFF" stroke-width="2"/><circle cx="185.8" cy="120.0" r="3" fill="#3DF0A5"/><path d="M197.8 124.0h24" stroke="#4B8BFF" stroke-width="2"/><path d="M160.8 70.0V86.0A47 24 0 0 0 254.8 86.0V70.0" fill="#0A1538" stroke="#4B8BFF" stroke-width="2"/><ellipse cx="207.8" cy="70.0" rx="47" ry="24" fill="#13245C" stroke="#4B8BFF" stroke-width="2"/><circle cx="185.8" cy="99.0" r="3" fill="#3DF0A5"/><path d="M197.8 103.0h30" stroke="#4B8BFF" stroke-width="2"/></g><text x="208" y="188">MySQL</text></g></g><g class="node" data-id="docker" data-name="Docker" data-text="I’m learning this now." tabindex="0" role="button" aria-label="Docker: I’m learning this now."><rect class="halo" x="-78" y="102" width="156" height="136" rx="8"/><g class="body"><g class="bob" style="animation-delay:-4.9s"><path d="M-62.4 176.0L0.0 212.0L0.0 226.0L-62.4 190.0z" fill="#0A1538" fill-opacity="0.55" stroke="#FF4FC3" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><path d="M62.4 176.0L0.0 212.0L0.0 226.0L62.4 190.0z" fill="#070E28" fill-opacity="0.55" stroke="#FF4FC3" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><path d="M0.0 140.0L62.4 176.0L0.0 212.0L-62.4 176.0z" fill="#0B1536" fill-opacity="0.55" stroke="#FF4FC3" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><g transform="translate(0.0 176.0) matrix(.866 .5 -.866 .5 0 0)"><svg x="-21.0" y="-21.0" width="42" height="42" fill="none" stroke="#FF4FC3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-ship"/></svg></g></g><text x="0" y="260">Docker</text><text class="sub" x="0" y="285">learning</text></g></g></svg></div>
+        <p class="readout" id="readout" aria-live="polite">Pick any part to see what it does.</p>
+      </div>
+    </div>
+  </div>
 
-      <div class="cell">
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="prose">
+        <h2>About me</h2>
+        <p class="big">I like backend code that stays simple under load and is easy for the next developer to change.</p>
+        <p>I care about the basics: validating every request, keeping layers separate, and writing queries that stay fast as data grows. I’ve also helped steady live systems, tune performance and ship releases with other teams.</p>
+        <ul class="facts">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg><span>More than three years at Furtim Technologies</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>Four products: AI security, HR, card offers and warranties</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span>Most interested in event-driven systems and fast databases</span></li>
+        </ul>
+      </div>
+      <div class="cell hud rise">
         <svg id="scene" viewBox="0 0 640 400" role="img" aria-label="A robot arm lifts boxes off a conveyor belt and stacks them on a pallet">
         <rect y="380" width="640" height="20" fill="var(--line)"/>
         <g fill="var(--metal)"><rect x="60" y="316" width="10" height="64"/><rect x="190" y="316" width="10" height="64"/></g>
@@ -108,19 +132,28 @@
             <button class="btn" id="bad" type="button">Send without a token</button>
             <button class="btn" id="toggle" type="button">Pause robot</button>
           </div>
-          <p id="log">This is how my backends work: events queue up and are saved one by one. Try it.</p>
+          <p id="log">A message queue, as a robot: events line up and are saved one by one. Try it.</p>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <section id="about">
-    <div class="wrap split">
-      <h2>About me</h2>
-      <div class="prose">
-        <p class="big">I like backend code that stays simple under load and is easy for the next developer to change.</p>
-        <p>At Furtim Technologies I’ve worked on four different kinds of product: AI security monitoring, an HR platform for a Microsoft client project, card offers and EMI, and warranty contracts. Each one taught me something new about building systems that hold up in real use.</p>
-        <p>I care about the basics: validating every request, keeping layers separate, and writing queries that stay fast as data grows. I’ve also helped steady live systems, tune performance and ship releases with other teams.</p>
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="used hud needs-js" id="used">
+        <p id="used-text" aria-live="polite" data-hint="Pick a highlighted skill to see which projects use it.">Pick a highlighted skill to see which projects use it.</p>
+        <ul><li>Mirador AI</li><li>Nucleus</li><li>TOSS</li><li>EntitleGuard</li></ul>
+      </div>
+      <div class="skill-grid">
+        <div class="skill hud lift rise" style="--c1:#22D3F5;--c2:#22D3F5"><h3><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>Languages</h3><ul class="chips"><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>Java 8+</li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>Python</li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg>SQL</li></ul></div>
+        <div class="skill hud lift rise" style="--c1:#4B8BFF;--c2:#4B8BFF"><h3><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>Core Java</h3><ul class="chips"><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg>OOP</li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Collections</li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-stream"/></svg>Streams</li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-lam"/></svg>Lambdas</li></ul></div>
+        <div class="skill hud lift rise" style="--c1:#9B70FF;--c2:#9B70FF"><h3><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>Backend</h3><ul class="chips"><li><button class="chip" type="button" aria-pressed="false" data-used="Mirador AI|Nucleus|TOSS"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>Spring Boot</button></li><li><button class="chip" type="button" aria-pressed="false" data-used="EntitleGuard"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Spring Security</button></li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-window"/></svg>Spring MVC</li><li><button class="chip" type="button" aria-pressed="false" data-used="Nucleus"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Spring Data JPA</button></li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Hibernate</li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>JDBC</li></ul></div>
+        <div class="skill hud lift rise" style="--c1:#FF4FC3;--c2:#FF4FC3"><h3><svg class="ic" aria-hidden="true"><use href="#i-api"/></svg>APIs and design</h3><ul class="chips"><li><button class="chip" type="button" aria-pressed="false" data-used="Nucleus"><svg class="ic" aria-hidden="true"><use href="#i-api"/></svg>REST APIs</button></li><li><button class="chip" type="button" aria-pressed="false" data-used="Mirador AI"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>Event-driven</button></li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Layered design</li><li><button class="chip" type="button" aria-pressed="false" data-used="TOSS"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>DTO design</button></li></ul></div>
+        <div class="skill hud lift rise" style="--c1:#FF4FC3;--c2:#FF4FC3"><h3><svg class="ic" aria-hidden="true"><use href="#i-queue"/></svg>Messaging</h3><ul class="chips"><li><button class="chip" type="button" aria-pressed="false" data-used="Mirador AI"><svg class="ic" aria-hidden="true"><use href="#i-queue"/></svg>RabbitMQ</button></li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-log"/></svg>Kafka</li></ul></div>
+        <div class="skill hud lift rise" style="--c1:#9B70FF;--c2:#9B70FF"><h3><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>Databases</h3><ul class="chips"><li><button class="chip" type="button" aria-pressed="false" data-used="Mirador AI|Nucleus|EntitleGuard"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>PostgreSQL</button></li><li><button class="chip" type="button" aria-pressed="false" data-used="Nucleus|TOSS"><svg class="ic" aria-hidden="true"><use href="#i-rows"/></svg>MySQL</button></li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg>Query tuning</li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Indexing</li></ul></div>
+        <div class="skill hud lift rise" style="--c1:#4B8BFF;--c2:#4B8BFF"><h3><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Security</h3><ul class="chips"><li><button class="chip" type="button" aria-pressed="false" data-used="EntitleGuard"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>JWT</button></li><li><button class="chip" type="button" aria-pressed="false" data-used="EntitleGuard"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Role-based access</button></li></ul></div>
+        <div class="skill hud lift rise" style="--c1:#22D3F5;--c2:#22D3F5"><h3><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Tools and libraries</h3><ul class="chips"><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>Git</li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>GitHub</li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Maven</li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Postman</li><li><button class="chip" type="button" aria-pressed="false" data-used="EntitleGuard"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>iText PDF</button></li><li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Java Mail Sender</li></ul></div>
       </div>
     </div>
   </section>
@@ -128,64 +161,72 @@
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <div class="cards">
-        <article class="card rise lead">
-          <div class="art"><svg viewBox="0 0 520 400" aria-hidden="true"><g class="sweep"><path d="M150 72L520 90V362H440z" fill="var(--robot)" opacity=".16"/><g transform="rotate(14 96 62)"><rect x="60" y="40" width="96" height="46" rx="6" fill="var(--robot)"/><path d="M60 70h96v10a6 6 0 0 1-6 6H66a6 6 0 0 1-6-6z" fill="var(--robot2)"/><rect x="150" y="46" width="16" height="34" rx="3" fill="var(--dark)"/><circle cx="76" cy="54" r="5" fill="var(--good)"/></g></g>
-<path d="M0 34h16v74H0zM16 62h58v14H16z" fill="var(--dark)"/><circle cx="96" cy="66" r="13" fill="var(--dark)"/><circle cx="96" cy="66" r="5" fill="var(--metal)"/>
-<g transform="translate(0 100)"><rect y="262" width="520" height="38" fill="var(--line)"/><rect x="336" y="182" width="80" height="80" rx="3" class="bx"/><rect x="368" y="182" width="16" height="80" class="tape"/><rect x="232" y="212" width="50" height="50" rx="3" class="bx"/><rect x="252" y="212" width="10" height="50" class="tape"/>
-<path d="M322 190v-22h22M408 168h22v22M430 254v22h-22M344 276h-22v-22" fill="none" stroke="var(--accent)" stroke-width="5"/></g></svg></div>
-          <div class="card-body">
+      <div class="projects">
+        <article class="project hud lift rise" data-tilt style="--c1:#22D3F5;--c2:#FF4FC3">
+          <div class="art"><svg data-moves viewBox="0 0 600 400" aria-hidden="true"><defs><linearGradient id="cone"><stop stop-color="#22D3F5" stop-opacity=".5"/><stop offset="1" stop-color="#22D3F5" stop-opacity="0"/></linearGradient></defs>
+<g class="sway"><path d="M172 108L440 66V330z" fill="url(#cone)"/><g transform="rotate(16 96 84)"><rect x="52" y="56" width="118" height="56" fill="#13245C" stroke="#22D3F5" stroke-width="2.500"/><path d="M52 94h118" stroke="#22D3F5"/><rect x="166" y="64" width="18" height="40" fill="#22D3F5"/><circle cx="72" cy="75" r="6" fill="#FF4FC3"/></g></g>
+<path class="ln" d="M26 40v88M26 84h70" stroke="#9B70FF" stroke-width="8"/><circle cx="96" cy="84" r="13" fill="#0A1538" stroke="#9B70FF" stroke-width="4"/>
+<g class="ln" stroke="#4B8BFF" stroke-width="2"><circle cx="310" cy="190" r="20"/><path d="M276 292v-32c0-44 68-44 68 0v32"/></g>
+<path class="ln" d="M256 172v-22h22M342 150h22v22M364 284v22h-22M278 306h-22v-22" stroke="#FF4FC3" stroke-width="4"/><path d="M262 228h96" stroke="#FF4FC3" stroke-width="2" opacity=".8"><animateTransform attributeName="transform" type="translate" values="0 -70;0 70;0 -70" dur="4s" repeatCount="indefinite"/></path>
+<path class="ln dash" d="M368 228H440V108H486" stroke="#9B70FF" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="2.6s" repeatCount="indefinite" path="M368 228H440V108H486"/></circle><path class="ln dash" d="M368 228H486" stroke="#22D3F5" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="2s" repeatCount="indefinite" path="M368 228H486"/></circle><path class="ln dash" d="M368 228H440V338H486" stroke="#FF4FC3" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="2.9s" repeatCount="indefinite" path="M368 228H440V338H486"/></circle><rect x="486.0" y="76.0" width="64" height="64" fill="#0A1538" stroke="#9B70FF" stroke-width="2"/><svg class="ln" x="499.4" y="89.4" width="37.1" height="37.1" stroke="#fff" stroke-width="1.700"><use href="#i-queue"/></svg><rect x="486.0" y="196.0" width="64" height="64" fill="#0A1538" stroke="#22D3F5" stroke-width="2"/><svg class="ln" x="499.4" y="209.4" width="37.1" height="37.1" stroke="#fff" stroke-width="1.700"><use href="#i-db"/></svg><rect x="486.0" y="306.0" width="64" height="64" fill="#0A1538" stroke="#FF4FC3" stroke-width="2"/><svg class="ln" x="499.4" y="319.4" width="37.1" height="37.1" stroke="#fff" stroke-width="1.700"><use href="#i-bolt"/></svg></svg></div>
+          <div class="info">
           <h3>Mirador AI</h3>
           <p class="kind">AI-powered security and monitoring platform</p>
-          <p class="about">The AI models detect. My backend stores each detection and makes sure the right people hear about it, in real time.</p>
+          <p class="what">The AI models detect. My backend stores each detection and makes sure the right people hear about it, in real time.</p>
           <ul class="points">
             <li>RabbitMQ subscribers that take in events from the AI pipelines</li>
             <li>PostgreSQL schemas designed for high volumes of detection events</li>
             <li>Event-driven flows for alerts, audit logs and live notifications</li>
           </ul>
-          <ul class="tags"><li>Spring Boot</li><li>RabbitMQ</li><li>PostgreSQL</li><li>Event-driven</li></ul>
+          <ul class="chips"><li class="chip">Spring Boot</li><li class="chip">RabbitMQ</li><li class="chip">PostgreSQL</li><li class="chip">Event-driven</li></ul>
           </div>
         </article>
-        <article class="card rise">
-          <div class="art"><svg viewBox="0 0 320 170" aria-hidden="true"><rect x="82" y="34" width="132" height="108" rx="6" fill="var(--paper)"/><path d="M82 60V40a6 6 0 0 1 6-6h120a6 6 0 0 1 6 6v20z" fill="var(--robot)"/><path d="M104 24h8v20h-8zM184 24h8v20h-8z" fill="var(--dark)"/><g fill="var(--metal)"><path d="M96 72h18v14H96zM122 72h18v14h-18zM148 72h18v14h-18zM96 94h18v14H96zM148 94h18v14h-18zM96 116h18v14H96zM122 116h18v14h-18z"/></g><path d="M122 94h18v14h-18zM174 72h18v14h-18z" fill="var(--good)"/><g class="nudge"><circle cx="216" cy="112" r="34" fill="var(--dark)"/><circle cx="216" cy="112" r="26" fill="var(--paper)"/><path d="M216 94v18l13 8" fill="none" stroke="#2A3742" stroke-width="5"/></g></svg></div>
-          <div class="card-body">
+        <article class="project hud lift rise" data-tilt style="--c1:#7AA9FF;--c2:#22D3F5">
+          <div class="art"><svg data-moves viewBox="0 0 600 400" aria-hidden="true"><ellipse class="ln" cx="300" cy="200" rx="225" ry="180" stroke="#4B8BFF" stroke-opacity=".35" stroke-dasharray="4 10" stroke-width="2"/><path class="ln dash" d="M300 94L300 134" stroke="#22D3F5" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="3.0s" repeatCount="indefinite" path="M300 94L300 134"/></circle><rect x="269.0" y="27.0" width="62" height="62" fill="#0A1538" stroke="#22D3F5" stroke-width="2"/><svg class="ln" x="282.0" y="40.0" width="36.0" height="36.0" stroke="#fff" stroke-width="1.700"><use href="#i-users"/></svg><path class="ln dash" d="M411 147L357 167" stroke="#4B8BFF" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="2.3333333333333335s" repeatCount="indefinite" path="M411 147L357 167"/></circle><rect x="417.9563694509235" y="98.0" width="62" height="62" fill="#0A1538" stroke="#4B8BFF" stroke-width="2"/><svg class="ln" x="431.0" y="111.0" width="36.0" height="36.0" stroke="#fff" stroke-width="1.700"><use href="#i-log"/></svg><path class="ln dash" d="M411 253L357 233" stroke="#9B70FF" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="2.3333333333333335s" repeatCount="indefinite" path="M411 253L357 233"/></circle><rect x="417.9563694509235" y="240.0" width="62" height="62" fill="#0A1538" stroke="#9B70FF" stroke-width="2"/><svg class="ln" x="431.0" y="253.0" width="36.0" height="36.0" stroke="#fff" stroke-width="1.700"><use href="#i-table"/></svg><path class="ln dash" d="M300 306L300 266" stroke="#FF4FC3" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="3.0s" repeatCount="indefinite" path="M300 306L300 266"/></circle><rect x="269.0" y="311.0" width="62" height="62" fill="#0A1538" stroke="#FF4FC3" stroke-width="2"/><svg class="ln" x="282.0" y="324.0" width="36.0" height="36.0" stroke="#fff" stroke-width="1.700"><use href="#i-box"/></svg><path class="ln dash" d="M189 253L243 233" stroke="#9B70FF" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="3.666666666666667s" repeatCount="indefinite" path="M189 253L243 233"/></circle><rect x="120.04363054907654" y="240.0" width="62" height="62" fill="#0A1538" stroke="#9B70FF" stroke-width="2"/><svg class="ln" x="133.1" y="253.0" width="36.0" height="36.0" stroke="#fff" stroke-width="1.700"><use href="#i-gauge"/></svg><path class="ln dash" d="M189 147L243 167" stroke="#4B8BFF" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="4.333333333333334s" repeatCount="indefinite" path="M189 147L243 167"/></circle><rect x="120.04363054907657" y="98.0" width="62" height="62" fill="#0A1538" stroke="#4B8BFF" stroke-width="2"/><svg class="ln" x="133.1" y="111.0" width="36.0" height="36.0" stroke="#fff" stroke-width="1.700"><use href="#i-doc"/></svg>
+<g class="spin fill-box"><circle cx="300" cy="200" r="62" fill="none" stroke="#22D3F5" stroke-width="3" stroke-dasharray="70 14 10 14"/></g><g class="spin back fill-box"><circle cx="300" cy="200" r="52" fill="none" stroke="#FF4FC3" stroke-width="2" stroke-dasharray="4 10"/></g>
+<circle cx="300" cy="200" r="42" fill="#13245C" stroke="#22D3F5" stroke-width="2"/><path class="ln" d="M300 174v26l17 11" stroke="#fff" stroke-width="4"/></svg></div>
+          <div class="info">
           <h3>Nucleus</h3>
           <p class="kind">HR and operations platform for a Microsoft client project</p>
-          <p class="about">Backend APIs for the daily work of an HR team.</p>
+          <p class="what">Backend APIs for the daily work of an HR team.</p>
           <ul class="points">
             <li>Attendance and timesheets</li>
             <li>Task assignment and asset management</li>
             <li>Performance reviews and training records</li>
           </ul>
-          <ul class="tags"><li>Spring Boot</li><li>REST APIs</li><li>JPA</li><li>MySQL</li><li>PostgreSQL</li></ul>
+          <ul class="chips"><li class="chip">Spring Boot</li><li class="chip">REST APIs</li><li class="chip">JPA</li><li class="chip">MySQL</li><li class="chip">PostgreSQL</li></ul>
           </div>
         </article>
-        <article class="card rise">
-          <div class="art"><svg viewBox="0 0 320 170" aria-hidden="true"><rect x="104" y="28" width="140" height="86" rx="8" fill="var(--metal)"/><g class="nudge"><rect x="74" y="48" width="140" height="88" rx="8" fill="var(--robot)"/><path d="M74 66h140v16H74z" fill="var(--dark)"/><rect x="88" y="96" width="24" height="18" rx="3" class="bx"/><path d="M88 122h58v5H88zM176 122h24v5h-24z" fill="var(--paper)"/></g><g fill="var(--metal)"><rect x="228" y="122" width="10" height="20"/><rect x="243" y="106" width="10" height="36"/></g><rect x="258" y="86" width="10" height="56" fill="var(--good)"/></svg></div>
-          <div class="card-body">
+        <article class="project hud lift rise" data-tilt style="--c1:#FF7AD2;--c2:#9B70FF">
+          <div class="art"><svg data-moves viewBox="0 0 600 400" aria-hidden="true"><g class="hover-float" style="animation-delay:-3s"><g transform="translate(214 150) matrix(.866 .5 -.866 .5 0 0)"><rect x="0" y="0" width="210" height="130" rx="10" fill="#0A1538" stroke="#9B70FF" stroke-width="3"/></g></g><g class="hover-float" style="animation-delay:-1.500s"><g transform="translate(214 110) matrix(.866 .5 -.866 .5 0 0)"><rect x="0" y="0" width="210" height="130" rx="10" fill="#0A1538" stroke="#4B8BFF" stroke-width="3"/></g></g><g class="hover-float"><g transform="translate(214 66) matrix(.866 .5 -.866 .5 0 0)"><rect x="0" y="0" width="210" height="130" rx="10" fill="#17308A" stroke="#22D3F5" stroke-width="3"/><path d="M0 26h210v24H0z" fill="#050A1C"/><rect x="18" y="68" width="36" height="26" rx="4" fill="#22D3F5"/><path d="M18 112h84M150 112h42" stroke="#fff" stroke-width="6"/></g></g>
+<path class="ln dash" d="M250 320L330 358 520 262" stroke="#FF4FC3" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="3s" repeatCount="indefinite" path="M250 320L330 358 520 262"/></circle><g transform="translate(372 250)"><path d="M-29.4 -130.0L0.0 -113.0L0.0 17.0L-29.4 0.0z" fill="#0A1538" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/><path d="M29.4 -130.0L0.0 -113.0L0.0 17.0L29.4 0.0z" fill="#070E28" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/><path d="M0.0 -147.0L29.4 -130.0L0.0 -113.0L-29.4 -130.0z" fill="#17308A" fill-opacity="1" stroke="#FF4FC3" stroke-width="2" stroke-linejoin="round"/></g><g transform="translate(372 250)"><path d="M10.4 -77.0L39.8 -60.0L39.8 40.0L10.4 23.0z" fill="#0A1538" fill-opacity="1" stroke="#9B70FF" stroke-width="2" stroke-linejoin="round"/><path d="M69.3 -77.0L39.8 -60.0L39.8 40.0L69.3 23.0z" fill="#070E28" fill-opacity="1" stroke="#9B70FF" stroke-width="2" stroke-linejoin="round"/><path d="M39.8 -94.0L69.3 -77.0L39.8 -60.0L10.4 -77.0z" fill="#17308A" fill-opacity="1" stroke="#9B70FF" stroke-width="2" stroke-linejoin="round"/></g><g transform="translate(372 250)"><path d="M50.2 -26.0L79.7 -9.0L79.7 63.0L50.2 46.0z" fill="#0A1538" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/><path d="M109.1 -26.0L79.7 -9.0L79.7 63.0L109.1 46.0z" fill="#070E28" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/><path d="M79.7 -43.0L109.1 -26.0L79.7 -9.0L50.2 -26.0z" fill="#17308A" fill-opacity="1" stroke="#4B8BFF" stroke-width="2" stroke-linejoin="round"/></g><g transform="translate(372 250)"><path d="M90.1 25.0L119.5 42.0L119.5 86.0L90.1 69.0z" fill="#0A1538" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/><path d="M149.0 25.0L119.5 42.0L119.5 86.0L149.0 69.0z" fill="#070E28" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/><path d="M119.5 8.0L149.0 25.0L119.5 42.0L90.1 25.0z" fill="#17308A" fill-opacity="1" stroke="#22D3F5" stroke-width="2" stroke-linejoin="round"/></g></svg></div>
+          <div class="info">
           <h3>TOSS</h3>
           <p class="kind">Card offers and EMI management</p>
-          <p class="about">Microservices that run offers and instalment plans for merchants.</p>
+          <p class="what">Microservices that run offers and instalment plans for merchants.</p>
           <ul class="points">
             <li>Offers, EMI schemes, card types and NBFC integrations</li>
             <li>Merchant mapping, store onboarding and account linking</li>
             <li>Strict validation on the server</li>
           </ul>
-          <ul class="tags"><li>Spring Boot</li><li>Microservices</li><li>DTO design</li><li>MySQL</li></ul>
+          <ul class="chips"><li class="chip">Spring Boot</li><li class="chip">Microservices</li><li class="chip">DTO design</li><li class="chip">MySQL</li></ul>
           </div>
         </article>
-        <article class="card rise">
-          <div class="art"><svg viewBox="0 0 320 170" aria-hidden="true"><path d="M92 22h84l28 28v98H92z" fill="var(--paper)"/><path d="M176 22l28 28h-28z" fill="var(--metal)"/><path d="M108 62h64v7h-64zM108 80h78v7h-78zM108 98h52v7h-52zM108 116h40v7h-40z" fill="var(--metal)"/><g class="nudge"><path d="M204 70l38 14v24c0 22-16 36-38 44-22-8-38-22-38-44V84z" fill="var(--robot)"/><path d="M204 70l38 14v24c0 22-16 36-38 44z" fill="var(--robot2)"/><path d="M188 111l12 12 21-24" fill="none" stroke="#fff" stroke-width="7"/></g></svg></div>
-          <div class="card-body">
+        <article class="project hud lift rise" data-tilt style="--c1:#B695FF;--c2:#22D3F5">
+          <div class="art"><svg data-moves viewBox="0 0 600 400" aria-hidden="true"><g class="spin fill-box"><circle cx="300" cy="200" r="158" fill="none" stroke="#9B70FF" stroke-width="2" stroke-dasharray="90 20 6 20"/></g><g class="spin back fill-box"><circle cx="300" cy="200" r="132" fill="none" stroke="#22D3F5" stroke-width="2" stroke-dasharray="4 12"/></g>
+<path d="M300 84l88 32v72c0 66-38 106-88 132-50-26-88-66-88-132v-72z" fill="#13245C" stroke="#22D3F5" stroke-width="4"/><path d="M300 84l88 32v72c0 66-38 106-88 132z" fill="#9B70FF" fill-opacity=".25"/>
+<path class="ln" d="M258 148h60l24 24v82h-84z" stroke="#fff" stroke-width="3"/><path class="ln" d="M318 148v24h24M274 192h50M274 210h50M274 228h28" stroke="#fff" stroke-width="3"/><circle cx="342" cy="252" r="22" fill="#3DF0A5"/><path class="ln" d="M332 252l8 8 13-15" stroke="#04081A" stroke-width="4"/>
+<path class="ln dash" d="M108 92H168L214 130" stroke="#FF4FC3" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="2.4s" repeatCount="indefinite" path="M108 92H168L214 130"/></circle><path class="ln dash" d="M108 308H168L222 262" stroke="#4B8BFF" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="2.8s" repeatCount="indefinite" path="M108 308H168L222 262"/></circle><path class="ln dash" d="M386 130L432 92H492" stroke="#9B70FF" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="2.2s" repeatCount="indefinite" path="M386 130L432 92H492"/></circle><path class="ln dash" d="M378 262L432 308H492" stroke="#22D3F5" stroke-width="2.500"/><circle class="mover" r="5" fill="#fff"><animateMotion dur="2.6s" repeatCount="indefinite" path="M378 262L432 308H492"/></circle><rect x="44.0" y="60.0" width="64" height="64" fill="#0A1538" stroke="#FF4FC3" stroke-width="2"/><svg class="ln" x="57.4" y="73.4" width="37.1" height="37.1" stroke="#fff" stroke-width="1.700"><use href="#i-person"/></svg><rect x="44.0" y="276.0" width="64" height="64" fill="#0A1538" stroke="#4B8BFF" stroke-width="2"/><svg class="ln" x="57.4" y="289.4" width="37.1" height="37.1" stroke="#fff" stroke-width="1.700"><use href="#i-users"/></svg><rect x="492.0" y="60.0" width="64" height="64" fill="#0A1538" stroke="#9B70FF" stroke-width="2"/><svg class="ln" x="505.4" y="73.4" width="37.1" height="37.1" stroke="#fff" stroke-width="1.700"><use href="#i-key"/></svg><rect x="492.0" y="276.0" width="64" height="64" fill="#0A1538" stroke="#22D3F5" stroke-width="2"/><svg class="ln" x="505.4" y="289.4" width="37.1" height="37.1" stroke="#fff" stroke-width="1.700"><use href="#i-mail"/></svg></svg></div>
+          <div class="info">
           <h3>EntitleGuard</h3>
           <p class="kind">Warranty and service contract management</p>
-          <p class="about">Secure APIs where each role sees only what it should.</p>
+          <p class="what">Secure APIs where each role sees only what it should.</p>
           <ul class="points">
             <li>JWT login and role-based access</li>
             <li>Email notifications to customers</li>
             <li>Contract documents generated as PDFs</li>
           </ul>
-          <ul class="tags"><li>Spring Security</li><li>JWT</li><li>PostgreSQL</li><li>iText PDF</li></ul>
+          <ul class="chips"><li class="chip">Spring Security</li><li class="chip">JWT</li><li class="chip">PostgreSQL</li><li class="chip">iText PDF</li></ul>
           </div>
         </article>
       </div>
@@ -193,11 +234,12 @@
   </section>
 
   <section id="experience">
-    <div class="wrap split">
+    <div class="wrap">
       <h2>Experience and education</h2>
-      <div>
-        <article class="job">
-          <h3>Java Backend Developer, Furtim Technologies</h3>
+      <div class="timeline">
+        <article class="stop hud rise" style="--c1:#22D3F5;--c2:#9B70FF">
+          <h3>Java Backend Developer</h3>
+          <p class="org">Furtim Technologies</p>
           <p class="when">September 2023 to present, Chennai</p>
           <ul class="points">
             <li>Build and maintain REST APIs with request validation, consistent errors and secure responses.</li>
@@ -207,42 +249,32 @@
             <li>Designed services so they can be changed and deployed on their own.</li>
             <li>Work with frontend, QA and DevOps teams on releases and on steadying live systems.</li>
           </ul>
-          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Python</li><li>RabbitMQ</li><li>Kafka</li><li>PostgreSQL</li></ul>
+          <ul class="chips"><li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">Python</li><li class="chip">RabbitMQ</li><li class="chip">Kafka</li><li class="chip">PostgreSQL</li></ul>
         </article>
-        <article class="job">
+        <article class="stop hud rise" style="--c1:#FF7AD2;--c2:#9B70FF">
           <h3>B.Sc. Computer Science</h3>
-          <p class="when">Bharath Institute of Higher Education and Research, 2022</p>
+          <p class="org">Bharath Institute of Higher Education and Research</p>
+          <p class="when">2022</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="skills">
+  <section id="contact">
     <div class="wrap">
-      <h2>Skills</h2>
-      <dl class="skills">
-        <div><dt>Languages</dt><dd><ul class="tags"><li>Java 8+</li><li>Python</li><li>SQL</li></ul></dd></div>
-        <div><dt>Core Java</dt><dd><ul class="tags"><li>OOP</li><li>Collections</li><li>Streams</li><li>Lambdas</li></ul></dd></div>
-        <div><dt>Backend</dt><dd><ul class="tags"><li>Spring Boot</li><li>Spring Security</li><li>Spring MVC</li><li>Spring Data JPA</li><li>Hibernate</li><li>JDBC</li></ul></dd></div>
-        <div><dt>APIs and design</dt><dd><ul class="tags"><li>REST APIs</li><li>Event-driven architecture</li><li>Layered architecture</li><li>DTO design</li></ul></dd></div>
-        <div><dt>Messaging</dt><dd><ul class="tags"><li>RabbitMQ</li><li>Kafka</li></ul></dd></div>
-        <div><dt>Databases</dt><dd><ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>Query tuning</li><li>Indexing</li></ul></dd></div>
-        <div><dt>Security</dt><dd><ul class="tags"><li>JWT</li><li>Role-based access control</li></ul></dd></div>
-        <div><dt>Tools and libraries</dt><dd><ul class="tags"><li>Git</li><li>GitHub</li><li>Maven</li><li>Postman</li><li>iText PDF</li><li>Java Mail Sender</li></ul></dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <p>Building something that needs a dependable backend? Tell me about it.</p>
-      <a class="mail" href="mailto:rajendranarunkumar477@gmail.com">rajendranarunkumar477@gmail.com</a>
-      <div class="actions">
-        <button class="btn main needs-js" id="copy" type="button" data-email="rajendranarunkumar477@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span aria-live="polite">Copy email</span></button>
-        <a class="btn" href="tel:+918778743516"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>+91 87787 43516</a>
-        <a class="btn" href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>LinkedIn</a>
-        <a class="btn" href="https://github.com/Arunkumar2835" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>GitHub</a>
+      <div class="contact-panel hud">
+        <div>
+          <h2>Let’s build something <span class="grad">dependable</span></h2>
+          <p class="lede">Hiring, or building something that needs a solid backend? Tell me about it.</p>
+          <a class="mail" href="mailto:rajendranarunkumar477@gmail.com">rajendranarunkumar477@gmail.com</a>
+          <div class="actions">
+            <button class="btn main needs-js" id="copy" type="button" data-email="rajendranarunkumar477@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span aria-live="polite">Copy email</span></button>
+            <a class="btn" href="tel:+918778743516"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>+91 87787 43516</a>
+            <a class="btn" href="https://linkedin.com/in/arunkumar-rajendran-86ab4b271" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>LinkedIn</a>
+            <a class="btn" href="https://github.com/Arunkumar2835" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>GitHub</a>
+          </div>
+        </div>
+        <svg class="radar" data-moves viewBox="0 0 320 320" aria-hidden="true"><g fill="none" stroke-width="2"><circle class="ping" cx="160" cy="160" r="150" stroke="#22D3F5"/><circle class="ping" cx="160" cy="160" r="150" stroke="#FF4FC3" style="animation-delay:-1.800s"/><g class="spin fill-box"><circle cx="160" cy="160" r="118" stroke="#9B70FF" stroke-dasharray="90 18 8 18"/></g><g class="spin back fill-box"><circle cx="160" cy="160" r="92" stroke="#22D3F5" stroke-dasharray="4 12"/></g></g><path d="M92 114h136v92H92z" fill="#13245C" stroke="#22D3F5" stroke-width="3"/><path d="M92 118l68 52 68-52" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
       </div>
     </div>
   </section>
@@ -253,9 +285,9 @@
     <p>© 2026 Arunkumar Rajendran</p>
     <ul>
       <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
       <li><a href="#top">Back to top</a></li>
     </ul>
   </div>

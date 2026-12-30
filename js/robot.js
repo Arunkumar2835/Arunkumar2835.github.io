@@ -161,12 +161,10 @@
   // Plays by itself until the visitor takes over.
   if (!still) {
     let n = 0;
-    const visible = () => !document.hidden && $('scene').getBoundingClientRect().bottom > 0;
-    setTimeout(() => send(true), 500);
-    setTimeout(() => { if (!touched) send(true); }, 1500);
+    const visible = () => !document.hidden && $('scene').getBoundingClientRect().bottom > 0 && $('scene').getBoundingClientRect().top < innerHeight;
     const timer = setInterval(() => {
       if (touched || ++n > 30) return clearInterval(timer);
-      if (visible()) send(true);
-    }, 3600);
+      if (visible()) send(true); else n--;
+    }, 2400);
   }
 })();
